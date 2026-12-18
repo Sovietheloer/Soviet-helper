@@ -1,129 +1,315 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Хелпер Soviet Mobile</title>
+<meta name="description" content="Справочник сервера Soviet Mobile: список игровых команд (общие, транспорт, дом, бизнес, такси, лидеры, семья) и краткие правила с наказаниями, быстрый поиск, например DM покажет наказание. Удобно открывать на телефоне, похож на вики или шпаргалку игрока.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#121110;--card:#1b1a17;--card2:#171614;--line:#2a2823;--red:#d3452e;--amber:#f0a832;--txt:#e8e5df;--mut:#9a958c}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:"PT Sans",Arial,sans-serif;font-size:16px;line-height:1.45}
-header{padding:18px 16px 14px;border-bottom:3px solid var(--red)}
-header h1{font-size:26px;font-weight:700}
-header h1 .red{color:var(--red)}
-.wrap{max-width:640px;margin:0 auto;padding:0 14px 30px}
-.search-wrap{padding-top:14px}
-#search{width:100%;padding:12px 14px;background:#1c1b18;border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:16px;outline:none}
-#search:focus{border-color:var(--amber)}
-.tabs{display:flex;gap:10px;margin:14px 0 12px}
-.tab{flex:0 0 auto;padding:10px 22px;background:transparent;border:2px solid var(--line);border-radius:8px;color:var(--txt);font-size:17px;font-weight:700;cursor:pointer;transition:border-color .15s}
-.tab.active{border-color:var(--amber)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:9px 18px;background:var(--card2);border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
-.chip.active{background:var(--red);border-color:var(--red)}
-.divider{border-top:3px solid var(--red);margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;transition:border-color .15s}
-.card:hover{border-color:#3a372f}
-.card .cmd{color:var(--amber);font-weight:700;font-size:18px;margin-bottom:4px}
-.card .desc{color:var(--txt);font-size:16px}
-.card .punish{color:#e0b070;font-size:14px;margin-top:6px}
-.msg{padding:30px 10px;text-align:center;color:var(--mut);font-size:16px}
-.msg.err{color:#e07a6a}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+:root{
+  --bg:#f3eee3; --surface:#fffaf0; --line:#d9cfba; --text:#241e17; --muted:#6d6354;
+  --red:#b3261e; --red-ink:#ffffff; --brass:#8a6410;
+  --head:"Oswald","Arial Narrow",Impact,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15110e; --surface:#211b16; --line:#3a3027; --text:#f1e9d8; --muted:#a69a86;
+    --red:#d6372d; --red-ink:#ffffff; --brass:#e0b04a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15110e; --surface:#211b16; --line:#3a3027; --text:#f1e9d8; --muted:#a69a86;
+  --red:#d6372d; --red-ink:#ffffff; --brass:#e0b04a; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--red);padding:12px 14px 0}
+h1{margin:0 0 10px;font:700 22px/1.1 var(--head);letter-spacing:.02em}
+h1 span{color:var(--red)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:0 12px}
+.search:focus-within{border-color:var(--red)}
+.search input{flex:1;min-width:0;height:46px;border:0;background:transparent;color:var(--text);font:inherit;outline:none}
+.search button{border:0;background:transparent;color:var(--muted);font-size:22px;padding:6px;display:none}
+.search.has button{display:block}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:500 15px var(--head);letter-spacing:.03em;padding:8px 14px;border-radius:6px}
+nav button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+main{padding:12px 14px 40px;max-width:640px;margin:0 auto}
+.note{background:var(--surface);border-left:4px solid var(--brass);padding:10px 12px;margin:0 0 12px;color:var(--muted);font-size:14px;border-radius:0 6px 6px 0}
+.sec{margin:18px 0 6px;font:500 13px var(--head);color:var(--brass);letter-spacing:.04em}
+.item{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;margin-bottom:8px;overflow:hidden}
+.item button{all:unset;display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
+.item button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.item .t{flex:1;font-weight:600;overflow-wrap:anywhere}
+.item .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 7px;white-space:nowrap}
+.item .chev{color:var(--red);transition:transform .15s}
+.item.open .chev{transform:rotate(90deg)}
+.item .d{display:none;padding:0 14px 14px;color:var(--text);white-space:pre-line}
+.item.open .d{display:block}
+.item .d b{color:var(--brass)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+mark{background:var(--brass);color:var(--bg);border-radius:2px;padding:0 2px}
+@media (prefers-reduced-motion:reduce){.item .chev{transition:none}}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.top h1{margin:0;font-size:19px;min-width:0}
+.tb{display:flex;gap:6px;flex:none}
+.b{border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:600 14px var(--body);padding:9px 13px;border-radius:6px}
+.b.pri{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.b.danger{border-color:var(--red);color:var(--red)}
+.b.on{background:var(--brass);border-color:var(--brass);color:var(--bg)}
+#ed{display:none}
+.groups{display:flex;gap:6px;margin-top:10px}
+.groups button{flex:1;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:700 15px var(--head);letter-spacing:.04em;padding:8px;border-radius:6px}
+.groups button[aria-selected="true"]{color:var(--text);border-color:var(--brass);background:var(--surface)}
+.row{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;margin-bottom:8px;padding:11px 14px}
+.row .t{font-weight:700;color:var(--brass);overflow-wrap:anywhere}
+.row .d2{margin-top:2px}
+.t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.item .tag.hit{border-color:var(--red);color:var(--red);font-weight:700;font-size:13px}
+.acts{display:flex;gap:8px;padding:0 14px 12px}
+.row .acts{padding:10px 0 0}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.box{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-top:3px solid var(--red);border-radius:10px 10px 0 0;padding:16px}
+.box h2{margin:0 0 10px;font:700 20px var(--head)}
+.box p{margin:0 0 12px;color:var(--muted)}
+.box label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.box input,.box textarea,.box select{display:block;width:100%;margin-top:4px;padding:10px;font:16px var(--body);color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:6px}
+.mact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 </style>
 </head>
 <body>
-<header><h1>Хелпер <span class="red">Soviet Mobile</span></h1></header>
-<div class="wrap">
-  <div class="search-wrap">
-    <input id="search" type="search" placeholder="Поиск: команда, термин, наказание" autocomplete="off">
+<header>
+  <div class="top"><h1>Хелпер <span>Soviet Mobile</span></h1><div class="tb"><button id="ed" class="b">Правка</button></div></div>
+  <div class="search" id="sb">
+    <input id="q" type="search" placeholder="Поиск: команда, термин, наказание" autocomplete="off" enterkeyhint="search" aria-label="Поиск">
+    <button id="clr" aria-label="Очистить поиск">×</button>
   </div>
-  <div class="tabs">
-    <button class="tab active" id="tab-cmd">Команды</button>
-    <button class="tab" id="tab-rules">Правила</button>
-  </div>
-  <div class="chips" id="chips"></div>
-  <div class="divider"></div>
-  <main id="list"></main>
-</div>
+  <div class="groups" id="groups"></div>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+<main><div id="note"></div><div id="bar"></div><div id="list"></div></main>
 <script>
-var ID_MAP={'c-gen':'Общие','c-car':'Транспорт','c-house':'Дом','c-home':'Дом','c-biz':'Бизнес','c-bus':'Бизнес','c-job':'Работа','c-farm':'Работа','c-gov':'Государство','c-fam':'Семья','c-chat':'Чат','c-admin':'Администрация','c-help':'Помощь','c-phone':'Телефон','c-money':'Финансы','c-other':'Прочее','c-clothes':'Одежда','c-guns':'Оружие'};
-function fld(o,names){for(var i=0;i<names.length;i++){var v=o[names[i]];if(v!==null&&v!==undefined&&v!=='')return v;}return null;}
-function normType(node,fallback){var g=String(node.group||node.type||'').toLowerCase();if(/rule|правил/.test(g))return 'rule';return fallback||'cmd';}
-function walk(node,cat,out,type){
-  if(Array.isArray(node)){for(var i=0;i<node.length;i++)walk(node[i],cat,out,type);return;}
-  if(!node||typeof node!=='object')return;
-  var kids=Array.isArray(node.children)?node.children:(Array.isArray(node.items)?node.items:(Array.isArray(node.commands)?node.commands:(Array.isArray(node.rules)?node.rules:[])));
-  var name=fld(node,['name','title','cmd','command','command_name','label']);
-  var childType=Array.isArray(node.rules)?'rule':type;
-  var myCat=cat||ID_MAP[node.id]||fld(node,['category','cat','label'])||null;
-  if(kids.length){walk(kids,myCat,out,childType);}
-  if(name){
-    var t=normType(node,type);
-    out.push({type:t,cat:t==='rule'?(myCat||'Общие'):(myCat||'Прочее'),name:String(name),
-      desc:fld(node,['desc','description','text','about','info'])||'',
-      punish:fld(node,['punish','punishment','penalty','sanction'])||''});
-  }
+function P(a){return a.map(function(l){var i=l.indexOf("|");return {t:l.slice(0,i),d:l.slice(i+1)};});}
+var CMDS = [
+ {id:"c-gen",group:"cmd",flat:true,title:"Общие",items:P([
+ "/mm (/menu)|Общее меню сервера","/auction (/auc)|Торги за дома, квартиры и бизнесы","/gps|Навигатор","/pay|Передать деньги","/mask|Надеть маску","/binder (/bind)|Управление биндами","/leavejob|Уйти с работы","/ad|Подать объявление","/healme|Использовать аптечку","/phone|Меню телефона","/anim|Анимации","/animlist|Анимации по категориям (большой выбор)","/clist|Цвет ника","/id|Узнать ID игрока по нику","hi|Приветствие с другим игроком","/me|RP-действие","/do|RP-описание","/todo|RP-действие с репликой","/try|Попытка совершить действие","/s|Крик","/w|Шёпот","/ame|Действие над персонажем","/ab|Назначение в исходном списке не указано","/(un)blind|RP-отыгровка","/pame(off)|Установить или убрать описание персонажа","/mypame|Вывести в чат описание персонажа","/pass|Показать паспорт","/medcard|Показать медкарту","referals|Узнать своих рефералов","/statsradio|Статистика радио","/sellmyskin|Продать свою одежду","/dir|Справочник","/wbook|Трудовая книжка","/lic(ense)|Список лицензий","/fj (/fjb)|Рабочий чат","/vacancy|Трудоустройство во фракции","/myskill|Книжка навыков работ","/inv|Инвентарь","/acc|Аксессуары","/trade ID|Предложить обмен","/sellsim ID, /changesim ID|Предложить продажу или обмен SIM-карты","/music|Музыкальный проигрыватель","/play|Наушники","/leaders|Список лидеров","/zams|Список заместителей","robbing|Меню ограблений","/findhouse|Найти дом по ID (2500 руб.)","/findbiz|Найти бизнес по ID (5000 руб.)"])},
+ {id:"c-car",group:"cmd",flat:true,title:"Транспорт",items:P([
+ "/cars|Управление личным транспортом","/boot|Инвентарь транспорта","/takenumber|Снять номерной знак с транспорта","/l (/light)|Фары","/pts|Свой техпаспорт","/pts ID|Показать техпаспорт игроку рядом","/sellmycar|Продать транспорт","/findcar|Личный транспорт на карте","/afindcar|Арендованный транспорт на карте","/key|Выдать временный ключ от транспорта","/lock [1/2/3]|Открыть или закрыть автомобиль","/fixcar|Доставить транспорт к себе","/carmenu|Управление транспортом","/sellcar|Продать транспорт","/changecar|Обмен транспортом","/limit|Задать безопасную скорость","/fuel|Заправиться на заправке","/changevehnum, /sellvehnum|Обменять или продать номерной знак","/unrent|Отказаться от аренды транспорта","/ipremium|Установить Premium","/start|Начать или завершить рабочий день на личном транспорте"])},
+ {id:"c-home",group:"cmd",flat:true,title:"Дом",items:P([
+ "/auction (/auc)|Аукцион домов и квартир","/house|Меню дома","/invhouse|Инвентарь дома","/ghelp|Как пользоваться гаражом","/aplock|Закрыть квартиру","/apmenu|Меню квартиры"])},
+ {id:"c-biz",group:"cmd",flat:true,title:"Бизнес",items:P([
+ "/auction (/auc)|Аукцион бизнесов","/bizmenu|Меню бизнеса","/sellmybiz|Продать бизнес"])},
+ {id:"c-taxi",group:"cmd",flat:true,title:"Такси и ТК",items:P([
+ "/tcinvite|Принять игрока в службу такси или транспортную компанию","/tcuninvite|Уволить игрока из службы такси или ТК","/tcgiverank|Изменить ранг игрока в такси или ТК","/ftc|IC-чат такси или ТК","/ftcb|OOC-чат такси или ТК"])},
+ {id:"c-lead",group:"cmd",flat:true,title:"Лидеры",items:P([
+ "/rang|Изменить ранг","/invite|Принять игрока во фракцию","/uninvite|Выгнать игрока из фракции","/offuninvite|Выгнать игрока из фракции в оффлайне","/lmenu|Меню лидера","/fraction|Меню управления фракцией","/f(un)warn|Выдать или снять предупреждение игроку","/blacklist|Управление чёрным списком","/fcars|Управление транспортом","/setvacancy|Управление вакансиями","/changeskin|Сменить скин игроку","/fradiomute, /fradiounmute|Управление голосом в рации организации","/storage|Открыть или закрыть склад"])},
+ {id:"c-fam",group:"cmd",flat:true,title:"Семья",items:P([
+ "/k (/b)|Чат семьи","/family|Меню семьи","/famradiomute, /famradiounmute|Управление голосом в рации семьи","/fblacklist (/fbl)|Чёрный список","/finvite|Принять игрока","/allfinvite|Принять игроков рядом","/funinvite|Выгнать игрока","/frang|Изменить ранг","/ffmute|Выдать бан чата","/ffunmute|Снять бан чата","/ffwarn|Выдать выговор","/ffunwarn|Снять выговор","/ffcars|Управление транспортом","/vpark|Припарковать семейный автомобиль","/fstatus|Информация о территории","/makegun|Собрать оружие из боеприпасов","/bizwar|Начать захват территории","/famonline|Онлайн семей, участвующих в войнах"])}
+];
+/* ===== ПРАВИЛА (исходные данные; правки делай через ?edit=1, потом «Копия данных» в data.json на GitHub) ===== */
+var RULES = [
+  { id:"g", title:"Общее", items:[
+    { t:"Суть и действие правил (1.1–1.2)", tag:"база", d:"RP — это поведение так, как поступил бы твой персонаж в жизни, а не заученный текст.\nВход на сервер = согласие с правилами. Незнание не освобождает, но опыт и контекст учитываются." },
+    { t:"Приоритет правил (1.3)", tag:"база", d:"Главнее всего общие положения и логика RP. Специальные правила (фракции, ограбления, похищения, мероприятия) уточняют общие там, где это прямо указано.\nЕсли ситуации в правилах нет, решают здравый смысл и прецедент." },
+    { t:"Контекст и случайные ошибки (1.4)", tag:"база", d:"Лаг, сбой или случайное нажатие без ущерба и с корректным откатом не считаются умышленным нарушением." },
+    { t:"Откат действий (1.5)", tag:"база", d:"Только при опечатках или технических ошибках и с согласия всех участников, через ООС-чат.\n<b>Нельзя</b> откатывать намеренные нарушения (DM, оскорбления, уход от RP)." },
+    { t:"Доказательства (1.6)", tag:"жалобы", d:"Видео или скриншоты с датой, временем и сутью происходящего.\nМонтаж, подделка и обрезка видео для сокрытия своей провокации запрещены." },
+    { t:"Право прецедента (1.8)", tag:"админ", d:"Если действие не описано, но вредит игре, экономике, безопасности или честной игре, админ наказывает по аналогии с ближайшим нарушением. У него должны быть доказательства." },
+    { t:"Провокации и недобросовестные жалобы (1.9)", tag:"Ban 14 / Permban", d:"Нельзя провоцировать игроков, лидеров и сотрудников госструктур (особенно новичков) на ошибки ради жалобы.\nЖалобы с искусственным конфликтом отклоняются, автор может быть наказан. Permban в рецидиве." }
+  ]},
+  { id:"t", title:"Термины", items:[
+    { t:"IC и OOC (2.2–2.4)", tag:"база", d:"<b>IC</b> — игровой мир и персонаж: слова, действия, биография.\n<b>OOC</b> — реальность: Discord, форум, трансляции, админы.\nПерсонаж не знает того, что знаешь ты, пока не узнал это в игре." },
+    { t:"MG, MetaGaming (2.5)", tag:"Mute 30", d:"Использование ООС-информации в игре и в IC-чате." },
+    { t:"PG, PowerGaming (2.6)", tag:"Jail 120 / Warn", d:"Преувеличение возможностей персонажа и отсутствие страха за жизнь.\nПример: драка с кулаками против вооружённого, игнор направленного оружия при ограблении.\nИсключение: силовики при исполнении с экипировкой." },
+    { t:"DM, DeathMatch (2.7)", tag:"Jail 60", d:"Убийство или урон без веской IC-причины.\nИсключения: самооборона, война за бизнес, RP-нападение, похищение, ограбление, облава." },
+    { t:"DB, DriveBy (2.8)", tag:"Jail 60", d:"Убийство или урон транспортом. Пример: наезд, таран без IC-причины." },
+    { t:"TK, TeamKill (2.9)", tag:"Jail 60 / Warn", d:"Убийство или урон своим по фракции или союзникам без причины." },
+    { t:"SK, SpawnKill (2.10)", tag:"Jail 60–120", d:"Убийство на спавне, у выхода из интерьера, на территории базы фракции.\nИсключение: мероприятия по спец. правилам." },
+    { t:"RK, RevengeKill (2.11)", tag:"Jail 60–120", d:"Месть после смерти.\n• Нельзя возвращаться на место гибели 15 минут.\n• Нельзя убивать за прошлое убийство.\n• Нельзя многократно убивать одного игрока без новой причины." },
+    { t:"ОРП, уход от RP (2.12)", tag:"Jail 60 / Warn", d:"Прерывание RP: выход из игры, AFK, уход в интерьер или зелёную зону, вход в системные мероприятия, бегство от погони, ареста, ограбления, допроса; игнор отыгровок.\nИсключение: согласие всех участников." },
+    { t:"ЗЗ, зелёная зона (2.13)", tag:"запрет", d:"Больницы, мэрия, автошкола, вокзалы, банки, авторынки.\nЗапрещены стрельба, драки, похищения, ограбления и любой криминал. Исключение: правила мероприятий." }
+  ]},
+  { id:"c", title:"Чаты", items:[
+    { t:"Общие нормы (3.1)", tag:"Mute 60–180", d:"Нельзя оскорблять, унижать, угрожать, проявлять расизм, сексизм и токсичность.\nКонфликт IC (например, с сотрудником ГИБДД) не должен переходить в личные оскорбления в ООС." },
+    { t:"Флуд, Caps, Translit, Spam (3.2)", tag:"Mute 30", d:"Больше двух одинаковых сообщений подряд, капс без RP-нужды, транслит в IC, бессмысленный спам." },
+    { t:"Голосовой чат (3.3)", tag:"Mute 30–120", d:"Voice — это IC-канал, пока участники не договорились об ООС.\nЗапрещены: крики, шумы, музыка и звуковые панели в общественных местах, порно-звуки, изменение голоса.\nИсключение: гимны и строевые песни по атмосфере." },
+    { t:"Оскорбления в IC (3.4)", tag:"Mute 60", d:"Грубость допустима только в рамках роли и ситуации, без личной травли." },
+    { t:"Родные (3.5)", tag:"Mute 180–500 / Ban 3", d:"Нельзя упоминать и оскорблять родителей и родственников, даже косвенно, в IC и в OOC." },
+    { t:"Политика и рознь (3.6)", tag:"Mute 120", d:"Запрещены экстремизм, нацизм, пропаганда религии, межнациональная и социальная рознь, обсуждение реальных политических конфликтов, подстрекательство к беспорядкам." },
+    { t:"Реклама сторонних ресурсов (3.7)", tag:"Mute 180 / Ban 7 / Permban", d:"Другие проекты, неофициальные Discord, читы, продажа валюты, несогласованные сайты." },
+    { t:"Выдача себя за админа (3.8)", tag:"Mute 120 / Ban 7–15", d:"Нельзя называться админом, намекать на это или вводить игроков в заблуждение." },
+    { t:"Промокоды (3.9)", tag:"Mute 180 / Ban 3", d:"Нельзя рекламировать и упоминать реферальные и партнёрские промокоды в чатах." }
+  ]},
+  { id:"p", title:"Игра", items:[
+    { t:"NonRP поведение (4.1)", tag:"Jail 60–120 / Warn", d:"Стоять на крышах машин и столах в казино, провоцировать МВД/ФСБ ради забавы, срывать собеседования." },
+    { t:"NonRP Drive (4.2)", tag:"Jail 60", d:"Езда как в реальности. Нельзя таранить без причины, мешать RP транспортом, делать DB.\nГосам нельзя стрелять с пассажирского сиденья не по службе (Warn)." },
+    { t:"Помеха игровому процессу (4.3)", tag:"Kick", d:"Нельзя стоять в AFK на проходах, спавне, пикапах и проезжей части во время активного RP." },
+    { t:"Слив игроков и лидеров (4.4)", tag:"Ban 7–30", d:"Запрещены провокации, придирки и подставы ради наказания, выговора или снятия с должности.\nТакже слежка за ошибками, злоупотребление проверками для накопления выговоров, обрезанные видео. Добросовестное обжалование сливом не считается." },
+    { t:"Фиктивные обращения (4.5)", tag:"Warn / Ban 7", d:"Нельзя писать репорты для проверки админов или с заведомо известным ответом. Массовые однотипные обращения тоже запрещены." },
+    { t:"Злоупотребление системами (4.6)", tag:"Jail 60–120 / Warn", d:"Нельзя использовать механики, команды, анимации и ограничения, чтобы мешать другим или обходить RP.\nПримеры: розыск, штрафы, наручники и обыски без IC-причины; блок движения анимациями." },
+    { t:"Вмешательство в чужое RP (4.7)", tag:"Jail 60", d:"Нельзя вмешиваться в задержания, погони, ограбления, похищения, переговоры и собеседования без IC-причины." }
+  ]},
+  { id:"e", title:"Экономика", items:[
+    { t:"Обман игроков (5.1)", tag:"наказание сразу", d:"Нельзя обманывать на валюту, транспорт, бизнесы, имущество: подмена условий, обход системных команд.\nRP-аферы криминальных структур допустимы по правилам фракций и без обмана через окна обмена." },
+    { t:"Махинации с экономикой (5.2)", tag:"наказание сразу", d:"Передача имущества перед баном, валюта через баги, фиктивные сделки и накрутка статистики для цены бизнеса.\nДарение можно, но не для обхода лимитов, скрытой продажи за реал или контроля над бизнесом через другое лицо." },
+    { t:"Продажа за реальные деньги (5.3)", tag:"PermBan", d:"Нельзя продавать, покупать и обменивать валюту, аккаунты, имущество, должности и услуги за реальные деньги вне официального донат-магазина." },
+    { t:"Монополия и сговор цен (5.4)", tag:"Изъятие / Ban 15–30", d:"• Обход лимита бизнесов и домов через твинков, друзей, семью.\n• Массовая скупка домов в одной области ради цен.\n• Бизнес в неактиве: нельзя заходить только оплатить налог.\nПри нарушении: предупреждение и 24 часа на исправление, потом изъятие имущества в пользу государства без компенсации.\nЦифры лимитов и недельного онлайна в правилах не указаны." },
+    { t:"Обход наказаний (5.5)", tag:"Warn / Ban 7–15", d:"Нельзя менять ник, выходить или перезаходить, чтобы уйти от наказания. Плюс наказание за исходное нарушение." }
+  ]},
+  { id:"a", title:"Аккаунт", items:[
+    { t:"Владение аккаунтом (6.1)", tag:"база", d:"Аккаунт принадлежит только создателю. Передавать, продавать, давать доступ нельзя. За все действия отвечает владелец." },
+    { t:"Твинки (6.2)", tag:"условия", d:"Дополнительные аккаунты разрешены, если:\n• нет одновременной игры с разных устройств;\n• их не используют для передачи имущества, обхода наказаний, квестов ради денег или руководящих должностей;\n• они не нарушают пункты 2.5, 5.2, 5.4." },
+    { t:"Читы и софт (6.3)", tag:"запрет", d:"Запрещено использовать и хранить программы, скрипты, модификации клиента, автокликеры и макросы с нечестным преимуществом." },
+    { t:"Багоюз (6.4)", tag:"запрет", d:"Нельзя использовать ошибки мода, карты или движка для преимущества, обхода ограничений или ухода от RP и смерти. О баге нужно сообщить админам." }
+  ]},
+  { id:"m", title:"Админы", items:[
+    { t:"Кто такой админ", tag:"инфо", d:"ООС-представитель проекта: следит за правилами и помогает в рамках полномочий. Он не личный помощник и не выдаёт ресурсы.\nМожет достать транспорт или игрока из воды, если это баг или рассинхрон, а не погоня и не уход от RP." },
+    { t:"Репорт (7.1)", tag:"Mute 60", d:"Только вопросы по моду и жалобы на нарушения в реальном времени. Нельзя: оффтоп, флуд, просьбы выдать валюту, транспорт, телепорт." },
+    { t:"Уважение к админам (7.2)", tag:"Mute 60–120", d:"Нельзя оскорблять админов и разжигать конфликты вокруг их решений в голосовом и ООС-чате." },
+    { t:"Обман админов (7.3)", tag:"Ban 7–14 / Permban", d:"Нельзя вводить в заблуждение и подделывать доказательства.\nПример: спровоцировать самооборону и подать репорт за DM." },
+    { t:"Сокрытие нарушений, слив админов (7.4)", tag:"как 1.9", d:"Кто скрывает тяжкие нарушения (читы, продажа валюты, слив фракции) ради выгоды или дружбы, отвечает наравне с нарушителем.\nМассовые ложные жалобы на админов и подставы тоже запрещены." },
+    { t:"Админы и IC (7.5)", tag:"запрет", d:"Нельзя играть с админами в IC, вступать с ними во фракции и семьи, передавать им имущество, валюту, транспорт, подарки и чаевые.\nИсключение: служебные действия и согласованные мероприятия." },
+    { t:"Обжалование (7.6)", tag:"форум", d:"Если не согласен с решением, подай жалобу в нужный раздел форума с доказательствами. Угрозы, шантаж и спам в личку руководству не рассматриваются." }
+  ]}
+];
+/* ===== ОБЩИЕ ДАННЫЕ =====
+   Ссылка на data.json рядом с этой страницей (репозиторий, папка / (root)). */
+var DATA_URL="data.json";
+
+var CACHE="sovhelper:data:v4",canSave=true;
+var GROUPS=[{id:"cmd",title:"Команды"},{id:"rules",title:"Правила"}];
+var AL={"дм":"dm","dm":"дм","мг":"mg","mg":"мг","пг":"pg","pg":"пг","дб":"db","db":"дб","тк":"tk","tk":"тк","ск":"sk","sk":"ск","рк":"rk","rk":"рк","орп":"orp","orp":"орп","зз":"зелен"};
+var DEFAULT=null,DATA=null;
+var EDIT_MODE=/[?&]edit=1/.test(location.search);
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function buildDefault(){var r=RULES.map(function(s){s=clone(s);s.group="rules";return s;});return CMDS.concat(r);}
+try{var raw=localStorage.getItem(CACHE);if(raw){var pp=JSON.parse(raw);if(Array.isArray(pp)&&pp.length)DATA=pp;}}catch(e){}
+if(!DATA)DATA=buildDefault();
+function save(){try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){canSave=false;}}
+function loadRemote(){
+  fetch(DATA_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(j){
+    if(Array.isArray(j)&&j.length&&j.every(function(s){return s.id&&s.title&&Array.isArray(s.items);})){
+      DATA=j;try{localStorage.setItem(CACHE,JSON.stringify(j));}catch(e){}
+      render();
+    }
+  }).catch(function(){/* нет сети или data.json нет — остаётся локальная копия */});
 }
-function ingest(j){
-  var res={cmd:[],rule:[]};
-  if(Array.isArray(j)){walk(j,null,res.cmd,'cmd');return res;}
-  if(!j||typeof j!=='object')return res;
-  var keys=Object.keys(j);
-  for(var i=0;i<keys.length;i++){
-    var k=keys[i],v=j[k];
-    if(v===null||typeof v!=='object')continue;
-    var t=/rule|правил/i.test(k)?'rule':'cmd';
-    walk(v,null,t==='rule'?res.rule:res.cmd,t);
-  }
-  return res;
+
+var group="cmd",cur=null,query="",edit=false;
+var $=function(i){return document.getElementById(i);};
+var norm=function(s){return String(s||"").toLowerCase().replace(/ё/g,"е");};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+function rich(s){return esc(s).replace(/&lt;b&gt;/g,"<b>").replace(/&lt;\/b&gt;/g,"</b>");}
+function hl(s,q){var t=esc(s);if(!q)return t;var i=norm(s).indexOf(q);return i<0?t:esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length));}
+function has(t,q){if(q.length<=3)return new RegExp("(^|[^a-zа-я0-9])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(t);return t.indexOf(q)>=0;}
+function mk(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function btn(label,fn,cls){var b=mk("button","b "+(cls||""));b.textContent=label;b.onclick=fn;return b;}
+function secs(){return DATA.filter(function(s){return s.group===group;});}
+function curSec(){var l=secs();return l.filter(function(s){return s.id===cur;})[0]||l[0];}
+function score(it,qs){var t=norm(it.t),g=norm(it.tag),k=norm(it.k),d=norm(it.d),best=0;
+  qs.forEach(function(q){var s=0;if(has(t,q))s=4;if(has(k,q))s=Math.max(s,3);if(has(g,q))s=Math.max(s,2);if(has(d,q))s=Math.max(s,1);best=Math.max(best,s);});return best;}
+
+function modal(title,fields,actions,msg){
+  var ov=mk("div","ov"),box=mk("div","box","<h2>"+esc(title)+"</h2>"),inp={};
+  if(msg)box.appendChild(mk("p","",esc(msg)));
+  fields.forEach(function(f){var l=mk("label");l.appendChild(document.createTextNode(f.label));var i;
+    if(f.type==="area"){i=mk("textarea");i.rows=f.rows||5;}
+    else if(f.type==="select"){i=mk("select");f.opts.forEach(function(o){var op=mk("option");op.value=o[0];op.textContent=o[1];i.appendChild(op);});}
+    else{i=mk("input");i.type="text";}
+    i.value=f.val||"";inp[f.k]=i;l.appendChild(i);box.appendChild(l);});
+  var row=mk("div","mact");
+  actions.concat([{label:"Отмена"}]).forEach(function(a){row.appendChild(btn(a.label,function(){var v={};for(var k in inp)v[k]=inp[k].value;if(a.fn&&a.fn(v)===false)return;ov.remove();},a.cls));});
+  box.appendChild(row);ov.appendChild(box);document.body.appendChild(ov);
+  var f1=box.querySelector("input,textarea");if(f1)f1.focus();
 }
-var DATA={cmd:[],rule:[]},tab='cmd',cat='Все',q='';
-var list=document.getElementById('list'),chips=document.getElementById('chips'),search=document.getElementById('search');
-function showMsg(text,err){list.innerHTML='';var d=document.createElement('div');d.className='msg'+(err?' err':'');d.textContent=text;list.appendChild(d);}
-function renderChips(){
-  var set={};for(var i=0;i<DATA[tab].length;i++)set[DATA[tab][i].cat]=1;
-  var cats=['Все'];for(var c in set)if(c&&set[c])cats.push(c);
-  chips.innerHTML='';
-  for(var i=0;i<cats.length;i++){
-    (function(name){
-      var b=document.createElement('button');b.className='chip'+(name===cat?' active':'');b.textContent=name;
-      b.addEventListener('click',function(){cat=name;renderChips();renderList();});
-      chips.appendChild(b);
-    })(cats[i]);
-  }
+function editItem(sec,it,isNew){
+  var f=[{k:"t",label:sec.flat?"Команда":"Название",val:it.t}];
+  if(!sec.flat)f.push({k:"tag",label:"Метка (например, наказание)",val:it.tag});
+  f.push({k:"d",label:"Описание",type:"area",rows:6,val:it.d});
+  f.push({k:"k",label:"Слова для поиска (через пробел)",val:it.k});
+  modal(isNew?"Новая запись":"Изменить запись",f,[{label:"Сохранить",cls:"pri",fn:function(v){
+    if(!v.t.trim())return false;it.t=v.t.trim();it.d=v.d;if(!sec.flat)it.tag=v.tag.trim();it.k=v.k.trim();
+    if(isNew)sec.items.push(it);save();render();}}]);
 }
-function renderList(){
-  var items=DATA[tab].filter(function(it){
-    if(cat!=='Все'&&it.cat!==cat)return false;
-    if(q){var s=(it.name+' '+it.desc+' '+it.punish).toLowerCase();if(s.indexOf(q)===-1)return false;}
-    return true;
-  });
-  if(!items.length){showMsg(q?'Ничего не найдено':'Здесь пока пусто');return;}
-  list.innerHTML='';
-  for(var i=0;i<items.length;i++){
-    (function(it){
-      var card=document.createElement('div');card.className='card';
-      var t=document.createElement('div');t.className='cmd';t.textContent=it.name;card.appendChild(t);
-      if(it.desc){var d=document.createElement('div');d.className='desc';d.textContent=it.desc;card.appendChild(d);}
-      if(it.punish){var p=document.createElement('div');p.className='punish';p.textContent='Наказание: '+it.punish;card.appendChild(p);}
-      list.appendChild(card);
-    })(items[i]);
-  }
+function addSection(){
+  modal("Новый раздел",[{k:"t",label:"Название"},{k:"g",label:"Где показывать",type:"select",val:group,opts:GROUPS.map(function(g){return [g.id,g.title];})},
+    {k:"f",label:"Вид записей",type:"select",val:"",opts:[["","Карточки (название, метка, описание)"],["1","Строки (команда и описание)"]]}],
+    [{label:"Создать",cls:"pri",fn:function(v){if(!v.t.trim())return false;var s={id:"s"+Date.now(),group:v.g,title:v.t.trim(),items:[]};if(v.f)s.flat=true;DATA.push(s);group=v.g;cur=s.id;save();render();}}]);
 }
-function setTab(t){tab=t;cat='Все';
-  document.getElementById('tab-cmd').classList.toggle('active',t==='cmd');
-  document.getElementById('tab-rules').classList.toggle('active',t==='rule');
-  renderChips();renderList();}
-document.getElementById('tab-cmd').addEventListener('click',function(){setTab('cmd');});
-document.getElementById('tab-rules').addEventListener('click',function(){setTab('rule');});
-search.addEventListener('input',function(){q=search.value.trim().toLowerCase();renderList();});
-fetch('data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
-  DATA=ingest(j);
-  if(!DATA.cmd.length&&!DATA.rule.length){showMsg('data.json загрузился, но записей в нём не нашлось — пришли мне его содержимое, подгоню страницу.');return;}
-  setTab('cmd');
-}).catch(function(){showMsg('Не удалось загрузить data.json. Проверь, что файл лежит в репозитории рядом с index.html.',true);});
+function secMenu(sec){
+  modal("Раздел",[{k:"t",label:"Название раздела",val:sec.title}],[
+    {label:"Сохранить",cls:"pri",fn:function(v){if(!v.t.trim())return false;sec.title=v.t.trim();save();render();}},
+    {label:"Удалить раздел",cls:"danger",fn:function(){setTimeout(function(){modal("Удалить раздел «"+sec.title+"»?",[],[{label:"Да, удалить",cls:"danger",fn:function(){DATA.splice(DATA.indexOf(sec),1);cur=null;save();render();}}],"Вместе со всеми записями. Вернуть можно только кнопкой сброса.");},0);}}]);
+}
+function backup(){
+  modal("Копия данных",[{k:"j",label:"Скопируй текст и вставь его в файл data.json на GitHub",type:"area",rows:10,val:JSON.stringify(DATA)}],
+    [{label:"Применить",cls:"pri",fn:function(v){try{var p=JSON.parse(v.j);if(!Array.isArray(p)||!p.every(function(s){return s.id&&s.title&&Array.isArray(s.items);}))throw 0;DATA=p;cur=null;save();render();}catch(e){alert_("Не получилось прочитать данные: текст повреждён.");return false;}}}]);
+}
+function alert_(t){var n=$("note");n.innerHTML='<div class="note">'+esc(t)+"</div>";}
+function resetAll(){modal("Сбросить всё?",[],[{label:"Сбросить",cls:"danger",fn:function(){DATA=buildDefault();try{localStorage.removeItem(CACHE);}catch(e){}cur=null;render();}}],"Все твои правки будут стёрты, вернутся исходные команды и правила.");}
+
+function acts(sec,it){
+  var d=mk("div","acts");d.appendChild(btn("Изменить",function(){editItem(sec,it,false);}));
+  var x=btn("Удалить",function(){
+    if(x.dataset.s){sec.items.splice(sec.items.indexOf(it),1);save();render();return;}
+    x.dataset.s="1";x.textContent="Точно удалить?";x.classList.add("danger");
+    setTimeout(function(){x.dataset.s="";x.textContent="Удалить";x.classList.remove("danger");},3000);});
+  d.appendChild(x);return d;
+}
+function card(sec,it,q,showSec,open){
+  var src=showSec?"<small>"+esc(sec.title)+"</small>":"",el;
+  if(sec.flat){el=mk("div","row",'<div class="t">'+hl(it.t,q)+src+'</div><div class="d2">'+hl(it.d,q)+"</div>");}
+  else{
+    el=mk("div","item"+(open?" open":""),'<button aria-expanded="'+!!open+'"><span class="t">'+hl(it.t,q)+src+"</span>"+(it.tag?'<span class="tag'+(q?" hit":"")+'">'+hl(it.tag,q)+"</span>":"")+'<span class="chev">›</span></button><div class="d">'+rich(it.d)+"</div>");
+    var b=el.firstChild;b.onclick=function(){var o=el.classList.toggle("open");b.setAttribute("aria-expanded",String(o));};
+  }
+  if(edit)el.appendChild(acts(sec,it));
+  return el;
+}
+function render(){
+  var g=$("groups");g.innerHTML="";
+  GROUPS.forEach(function(x){var b=mk("button");b.textContent=x.title;b.setAttribute("aria-selected",String(!query&&x.id===group));b.onclick=function(){group=x.id;cur=null;clearQ();render();window.scrollTo(0,0);};g.appendChild(b);});
+  var t=$("tabs");t.innerHTML="";var sc=curSec();
+  secs().forEach(function(s){var b=mk("button");b.textContent=s.title;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(!query&&s===sc));b.onclick=function(){cur=s.id;clearQ();render();window.scrollTo(0,0);};t.appendChild(b);});
+  $("note").innerHTML=(!query&&group==="rules")?'<div class="note">Краткая выжимка правил проекта (тема «Основные правила проекта», 28.11.2026). В метке указано наказание. Полный текст смотри на форуме.</div>':"";
+  var bar=$("bar");bar.innerHTML="";
+  if(edit){
+    if(!query&&sc)bar.appendChild(btn("+ Запись",function(){editItem(sc,{t:"",d:"",tag:"",k:""},true);},"pri"));
+    if(!query&&sc)bar.appendChild(btn("Раздел",function(){secMenu(sc);}));
+    bar.appendChild(btn("+ Раздел",addSection));bar.appendChild(btn("Копия данных",backup));bar.appendChild(btn("Сбросить всё",resetAll,"danger"));
+    if(!canSave)bar.appendChild(mk("div","note","Браузер не даёт сохранять данные: правки пропадут после закрытия страницы. Сделай «Копию данных»."));
+  }
+  var L=$("list");L.innerHTML="";
+  if(!query){
+    if(!sc){L.appendChild(mk("div","empty","Разделов нет."));return;}
+    sc.items.forEach(function(it){L.appendChild(card(sc,it,"",false,false));});
+    if(!sc.items.length)L.appendChild(mk("div","empty",edit?"Пусто. Нажми «+ Запись».":"В этом разделе пока ничего нет."));
+    return;
+  }
+  var qs=[query];if(AL[query])qs.push(norm(AL[query]));
+  var res=[];DATA.forEach(function(s){s.items.forEach(function(it){var sc2=score(it,qs);if(sc2)res.push({s:s,it:it,sc:sc2});});});
+  res.sort(function(a,b){return b.sc-a.sc;});
+  res.forEach(function(r){L.appendChild(card(r.s,r.it,query,true,res.length<=3));});
+  if(!res.length)L.appendChild(mk("div","empty","Ничего не найдено. Попробуй другое слово."));
+}
+function clearQ(){$("q").value="";query="";$("sb").classList.remove("has");}
+$("q").addEventListener("input",function(){query=norm($("q").value.trim());$("sb").classList.toggle("has",!!$("q").value);render();});
+$("clr").onclick=function(){clearQ();render();$("q").focus();};
+if(EDIT_MODE){$("ed").style.display="";$("ed").onclick=function(){edit=!edit;this.textContent=edit?"Готово":"Правка";this.classList.toggle("on",edit);render();};}
+render();
+loadRemote();
 </script>
 </body>
 </html>
