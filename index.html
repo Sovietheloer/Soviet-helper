@@ -116,7 +116,9 @@ var CMDS = [
  {id:"c-lead",group:"cmd",flat:true,title:"Лидеры",items:P([
  "/rang|Изменить ранг","/invite|Принять игрока во фракцию","/uninvite|Выгнать игрока из фракции","/offuninvite|Выгнать игрока из фракции в оффлайне","/lmenu|Меню лидера","/fraction|Меню управления фракцией","/f(un)warn|Выдать или снять предупреждение игроку","/blacklist|Управление чёрным списком","/fcars|Управление транспортом","/setvacancy|Управление вакансиями","/changeskin|Сменить скин игроку","/fradiomute, /fradiounmute|Управление голосом в рации организации","/storage|Открыть или закрыть склад"])},
  {id:"c-fam",group:"cmd",flat:true,title:"Семья",items:P([
- "/k (/b)|Чат семьи","/family|Меню семьи","/famradiomute, /famradiounmute|Управление голосом в рации семьи","/fblacklist (/fbl)|Чёрный список","/finvite|Принять игрока","/allfinvite|Принять игроков рядом","/funinvite|Выгнать игрока","/frang|Изменить ранг","/ffmute|Выдать бан чата","/ffunmute|Снять бан чата","/ffwarn|Выдать выговор","/ffunwarn|Снять выговор","/ffcars|Управление транспортом","/vpark|Припарковать семейный автомобиль","/fstatus|Информация о территории","/makegun|Собрать оружие из боеприпасов","/bizwar|Начать захват территории","/famonline|Онлайн семей, участвующих в войнах"])}
+ "/k (/b)|Чат семьи","/family|Меню семьи","/famradiomute, /famradiounmute|Управление голосом в рации семьи","/fblacklist (/fbl)|Чёрный список","/finvite|Принять игрока","/allfinvite|Принять игроков рядом","/funinvite|Выгнать игрока","/frang|Изменить ранг","/ffmute|Выдать бан чата","/ffunmute|Снять бан чата","/ffwarn|Выдать выговор","/ffunwarn|Снять выговор","/ffcars|Управление транспортом","/vpark|Припарковать семейный автомобиль","/fstatus|Информация о территории","/makegun|Собрать оружие из боеприпасов","/bizwar|Начать захват территории","/famonline|Онлайн семей, участвующих в войнах"])},
+ {id:"c-org",group:"cmd",flat:true,title:"Организации",items:P([
+ "/r (Полиция)|РП рация","/rn (Полиция)|NonRP рация"])}
 ];
 /* ===== ПРАВИЛА (исходные данные; правки делай через ?edit=1, потом «Копия данных» в data.json на GitHub) ===== */
 var RULES = [
@@ -185,10 +187,10 @@ var RULES = [
   ]}
 ];
 /* ===== ОБЩИЕ ДАННЫЕ =====
-   Ссылка на data.json рядом с этой страницей (репозиторий, папка / (root)). */
+   data.json берётся из той же папки репозитория, что и эта страница. */
 var DATA_URL="data.json";
 
-var CACHE="sovhelper:data:v4",canSave=true;
+var CACHE="sovhelper:data:v5",canSave=true;
 var GROUPS=[{id:"cmd",title:"Команды"},{id:"rules",title:"Правила"}];
 var AL={"дм":"dm","dm":"дм","мг":"mg","mg":"мг","пг":"pg","pg":"пг","дб":"db","db":"дб","тк":"tk","tk":"тк","ск":"sk","sk":"ск","рк":"rk","rk":"рк","орп":"orp","orp":"орп","зз":"зелен"};
 var DEFAULT=null,DATA=null;
@@ -199,12 +201,15 @@ try{var raw=localStorage.getItem(CACHE);if(raw){var pp=JSON.parse(raw);if(Array.
 if(!DATA)DATA=buildDefault();
 function save(){try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){canSave=false;}}
 function loadRemote(){
+  if(!DATA_URL||DATA_URL.indexOf("ВСТАВЬ")===0)return;
   fetch(DATA_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(j){
     if(Array.isArray(j)&&j.length&&j.every(function(s){return s.id&&s.title&&Array.isArray(s.items);})){
-      DATA=j;try{localStorage.setItem(CACHE,JSON.stringify(j));}catch(e){}
+      DATA=j;
+      buildDefault().forEach(function(s){if(!DATA.some(function(x){return x.id===s.id;}))DATA.push(s);});
+      try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){}
       render();
     }
-  }).catch(function(){/* нет сети или data.json нет — остаётся локальная копия */});
+  }).catch(function(){/* нет сети — остаётся локальная копия */});
 }
 
 var group="cmd",cur=null,query="",edit=false;
