@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Хелпер Soviet Mobile</title>
+<title>Хелпер Soviet Mobile ❄</title>
 <meta name="description" content="Справочник сервера Soviet Mobile: список игровых команд (общие, транспорт, дом, бизнес, такси, лидеры, семья, организации) и краткие правила с наказаниями, быстрый поиск, например DM покажет наказание. Удобно открывать на телефоне, похож на вики или шпаргалку игрока.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e1a2b; --surface:#152640; --line:#2c4260; --text:#eaf2ff; --muted:#9db4d4;
-  --red:#2fae63; --red-ink:#ffffff; --brass:#e6c15a; --flake:#ffffff;
+  --bg:#0b1626; --surface:#13243d; --line:#2b4568; --text:#eef4ff; --muted:#94a9c8;
+  --red:#2e9e5b; --red-ink:#ffffff; --brass:#e6b84c; --danger:#d64541;
+  --snow:rgba(255,255,255,.92);
   --head:"Oswald","Arial Narrow",Impact,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   color-scheme:dark;
@@ -20,20 +21,34 @@
 }
 @media (prefers-color-scheme:light){
   :root{
-    --bg:#eaf1f8; --surface:#ffffff; --line:#c7d5e6; --text:#1d2b3f; --muted:#5d7189;
-    --red:#2b9d5a; --red-ink:#ffffff; --brass:#a9772c; --flake:#8fb3d9; color-scheme:light;
+    --bg:#eef4fb; --surface:#ffffff; --line:#c6d4e8; --text:#1b2740; --muted:#5b6f8f;
+    --red:#1f8a4c; --brass:#a87d1e; --danger:#c22f28; --snow:rgba(70,125,200,.5);
+    color-scheme:light;
   }
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--red);padding:12px 14px 0}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--brass);padding:10px 14px 0}
+.garland{display:flex;gap:9px;justify-content:center;margin:0 0 8px}
+.garland i{width:8px;height:8px;border-radius:50%;animation:blink 1.6s infinite}
+.garland i:nth-child(6n+1){background:#ff5757;box-shadow:0 0 6px #ff5757}
+.garland i:nth-child(6n+2){background:#ffd34d;box-shadow:0 0 6px #ffd34d}
+.garland i:nth-child(6n+3){background:#5ce07a;box-shadow:0 0 6px #5ce07a}
+.garland i:nth-child(6n+4){background:#4dc4ff;box-shadow:0 0 6px #4dc4ff}
+.garland i:nth-child(6n+5){background:#c58cff;box-shadow:0 0 6px #c58cff}
+.garland i:nth-child(6n+6){background:#ff9d4d;box-shadow:0 0 6px #ff9d4d}
+.garland i:nth-child(2n){animation-delay:.4s}.garland i:nth-child(3n){animation-delay:.8s}.garland i:nth-child(4n){animation-delay:1.2s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.garland i{animation:none}}
 h1{margin:0 0 10px;font:700 22px/1.1 var(--head);letter-spacing:.02em}
-h1 span{color:var(--brass)}
-.garland{height:6px;border-radius:3px;margin:10px 0 0;background:repeating-linear-gradient(90deg,#e5484d 0 24px,#e6c15a 24px 48px,#2fae63 48px 72px,#3b82f6 72px 96px)}
+h1 span{color:var(--red)}
+h1 .fl{color:var(--brass);font-style:normal}
+.author{color:var(--brass);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;font:600 14px var(--body);align-self:center}
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:0 12px}
-.search:focus-within{border-color:var(--red)}
+.search:focus-within{border-color:var(--brass)}
 .search input{flex:1;min-width:0;height:46px;border:0;background:transparent;color:var(--text);font:inherit;outline:none}
 .search button{border:0;background:transparent;color:var(--muted);font-size:22px;padding:6px;display:none}
 .search.has button{display:block}
@@ -41,15 +56,15 @@ nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none
 nav::-webkit-scrollbar{display:none}
 nav button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:500 15px var(--head);letter-spacing:.03em;padding:8px 14px;border-radius:6px}
 nav button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
-main{padding:12px 14px 20px;max-width:640px;margin:0 auto}
+main{padding:12px 14px 40px;max-width:640px;margin:0 auto}
 .note{background:var(--surface);border-left:4px solid var(--brass);padding:10px 12px;margin:0 0 12px;color:var(--muted);font-size:14px;border-radius:0 6px 6px 0}
 .sec{margin:18px 0 6px;font:500 13px var(--head);color:var(--brass);letter-spacing:.04em}
 .item{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;margin-bottom:8px;overflow:hidden}
 .item button{all:unset;display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
-.item button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.item button:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
 .item .t{flex:1;font-weight:600;overflow-wrap:anywhere}
 .item .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 7px;white-space:nowrap}
-.item .chev{color:var(--red);transition:transform .15s}
+.item .chev{color:var(--brass);transition:transform .15s}
 .item.open .chev{transform:rotate(90deg)}
 .item .d{display:none;padding:0 14px 14px;color:var(--text);white-space:pre-line}
 .item.open .d{display:block}
@@ -60,11 +75,10 @@ mark{background:var(--brass);color:var(--bg);border-radius:2px;padding:0 2px}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .top h1{margin:0;font-size:19px;min-width:0}
-.tb{display:flex;gap:8px;align-items:center;flex:none}
-.author{color:var(--brass);font:600 13px var(--body);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.tb{display:flex;gap:6px;flex:none}
 .b{border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:600 14px var(--body);padding:9px 13px;border-radius:6px}
 .b.pri{background:var(--red);border-color:var(--red);color:var(--red-ink)}
-.b.danger{border-color:var(--red);color:var(--red)}
+.b.danger{border-color:var(--danger);color:var(--danger)}
 .b.on{background:var(--brass);border-color:var(--brass);color:var(--bg)}
 #ed{display:none}
 .groups{display:flex;gap:6px;margin-top:10px}
@@ -74,39 +88,39 @@ mark{background:var(--brass);color:var(--bg);border-radius:2px;padding:0 2px}
 .row .t{font-weight:700;color:var(--brass);overflow-wrap:anywhere}
 .row .d2{margin-top:2px}
 .t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.item .tag.hit{border-color:var(--red);color:var(--red);font-weight:700;font-size:13px}
+.item .tag.hit{border-color:var(--danger);color:var(--danger);font-weight:700;font-size:13px}
 .acts{display:flex;gap:8px;padding:0 14px 12px}
 .row .acts{padding:10px 0 0}
 .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.box{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-top:3px solid var(--red);border-radius:10px 10px 0 0;padding:16px}
+.box{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-top:3px solid var(--brass);border-radius:10px 10px 0 0;padding:16px}
 .box h2{margin:0 0 10px;font:700 20px var(--head)}
 .box p{margin:0 0 12px;color:var(--muted)}
 .box label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
 .box input,.box textarea,.box select{display:block;width:100%;margin-top:4px;padding:10px;font:16px var(--body);color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:6px}
 .mact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-footer{padding:6px 14px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:13px}
-footer a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
-.flake{position:fixed;top:-12px;border-radius:50%;background:var(--flake);opacity:.7;pointer-events:none;z-index:60;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(112vh)}}
-@media (prefers-reduced-motion:reduce){.flake{display:none}}
+footer{max-width:640px;margin:0 auto 40px;padding:0 14px;color:var(--muted);font-size:13px;text-align:center;overflow-wrap:anywhere}
+footer a{color:var(--brass);text-decoration:underline}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <header>
-  <div class="top"><h1>Хелпер <span>Soviet Mobile ❄</span></h1><div class="tb"><a class="author" href="https://vk.ru/utkacha" target="_blank" rel="noopener">By D.Rayan</a><button id="ed" class="b">Правка</button></div></div>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <div class="top"><h1>Хелпер <span>Soviet Mobile</span> <em class="fl">❄</em></h1><div class="tb"><a class="author" href="https://vk.ru/utkacha" target="_blank" rel="noopener">By D.Rayan</a><button id="ed" class="b">Правка</button></div></div>
   <div class="search" id="sb">
     <input id="q" type="search" placeholder="Поиск: команда, термин, наказание" autocomplete="off" enterkeyhint="search" aria-label="Поиск">
     <button id="clr" aria-label="Очистить поиск">×</button>
   </div>
-  <div class="garland"></div>
   <div class="groups" id="groups"></div>
   <nav id="tabs" role="tablist"></nav>
 </header>
 <main><div id="note"></div><div id="bar"></div><div id="list"></div></main>
-<footer>❄ Новый год в Soviet Mobile ❄ · Справочник <a href="https://vk.ru/utkacha" target="_blank" rel="noopener">By D.Rayan</a><span id="vcwrap"> · 👥 Посетителей: <span id="vc">…</span></span></footer>
+<footer>❄ Новый год в Soviet Mobile ❄ · Справочник <a href="https://vk.ru/utkacha" target="_blank" rel="noopener">By D.Rayan</a> · <span id="visits">👥 Посетителей: …</span></footer>
 <script>
 function P(a){return a.map(function(l){var i=l.indexOf("|");return {t:l.slice(0,i),d:l.slice(i+1)};});}
+function orgSec(){return {id:"c-org",group:"cmd",flat:true,title:"Организации",items:P([
+"/r|Полиция: РП рация","/rn|Полиция: NonRP рация","/cuff|Полиция: надеть наручники","/uncuff|Полиция: снять наручники","/su|Полиция: объявить в розыск"])};}
 var CMDS = [
  {id:"c-gen",group:"cmd",flat:true,title:"Общие",items:P([
  "/mm (/menu)|Общее меню сервера","/auction (/auc)|Торги за дома, квартиры и бизнесы","/gps|Навигатор","/pay|Передать деньги","/mask|Надеть маску","/binder (/bind)|Управление биндами","/leavejob|Уйти с работы","/ad|Подать объявление","/healme|Использовать аптечку","/phone|Меню телефона","/anim|Анимации","/animlist|Анимации по категориям (большой выбор)","/clist|Цвет ника","/id|Узнать ID игрока по нику","hi|Приветствие с другим игроком","/me|RP-действие","/do|RP-описание","/todo|RP-действие с репликой","/try|Попытка совершить действие","/s|Крик","/w|Шёпот","/ame|Действие над персонажем","/ab|Назначение в исходном списке не указано","/(un)blind|RP-отыгровка","/pame(off)|Установить или убрать описание персонажа","/mypame|Вывести в чат описание персонажа","/pass|Показать паспорт","/medcard|Показать медкарту","referals|Узнать своих рефералов","/statsradio|Статистика радио","/sellmyskin|Продать свою одежду","/dir|Справочник","/wbook|Трудовая книжка","/lic(ense)|Список лицензий","/fj (/fjb)|Рабочий чат","/vacancy|Трудоустройство во фракции","/myskill|Книжка навыков работ","/inv|Инвентарь","/acc|Аксессуары","/trade ID|Предложить обмен","/sellsim ID, /changesim ID|Предложить продажу или обмен SIM-карты","/music|Музыкальный проигрыватель","/play|Наушники","/leaders|Список лидеров","/zams|Список заместителей","robbing|Меню ограблений","/findhouse|Найти дом по ID (2500 руб.)","/findbiz|Найти бизнес по ID (5000 руб.)"])},
@@ -121,9 +135,8 @@ var CMDS = [
  {id:"c-lead",group:"cmd",flat:true,title:"Лидеры",items:P([
  "/rang|Изменить ранг","/invite|Принять игрока во фракцию","/uninvite|Выгнать игрока из фракции","/offuninvite|Выгнать игрока из фракции в оффлайне","/lmenu|Меню лидера","/fraction|Меню управления фракцией","/f(un)warn|Выдать или снять предупреждение игроку","/blacklist|Управление чёрным списком","/fcars|Управление транспортом","/setvacancy|Управление вакансиями","/changeskin|Сменить скин игроку","/fradiomute, /fradiounmute|Управление голосом в рации организации","/storage|Открыть или закрыть склад"])},
  {id:"c-fam",group:"cmd",flat:true,title:"Семья",items:P([
- "/k (/b)|Чат семьи","/family|Меню семьи","/famradiomute, /famradiounmute|Управление голосом в рации семьи","/fblacklist (/fbl)|Чёрный список","/finvite|Принять игрока","/allfinvite|Принять игроков рядом","/funinvite|Выгнать игрока","/frang|Изменить ранг","/ffmute|Выдать бан чата","/ffunmute|Снять бан чата","/ffwarn|Выдать выговор","/ffunwarn|Снять выговор","/ffcars|Управление транспортом","/vpark|Припарковать семейный автомобиль","/fstatus|Информация о территории","/makegun|Собрать оружие из боеприпасов","/bizwar|Начать захват территории","/famonline|Онлайн семей, участвующих в войнах"])},
- {id:"c-org",group:"cmd",flat:true,title:"Организации",items:P([
- "/r|Полиция: РП рация","/rn|Полиция: NonRP рация","/cuff|Полиция: надеть наручники","/uncuff|Полиция: снять наручники","/su|Полиция: объявить в розыск"])}
+ "/k (/b)|Чат семьи","/family|Меню семьи","/famradiomute, /famradiounmute|Управление голосом в рации семьи","/fblacklist (/fbl)|Чёрный список","/finvite|Принять игрока","/allfinvite|Принять игроков рядом","/funinvite|Выгнать игрока","/frang|Изменить ранг","/ffmute|Выдать бан чата","/ffunmute|Снять бан чата","/ffwarn|Выдать выговор","/ffunwarn|Снять выговор","/ffcars|Управление транспортом","/vpark|Припарковать семейный автомобиль","/fstatus|Информация о территории","/makegun|Собрать оружие из боеприпасов","/bizwar|Начать захват территории","/famonline|Онлайн семей, участвующих в войнах"])}
+,orgSec()
 ];
 /* ===== ПРАВИЛА (исходные данные; правки делай через ?edit=1, потом «Копия данных» в data.json на GitHub) ===== */
 var RULES = [
@@ -192,7 +205,7 @@ var RULES = [
   ]}
 ];
 /* ===== ОБЩИЕ ДАННЫЕ =====
-   data.json берётся из той же папки репозитория; если его нет или он не читается — работают встроенные данные выше. */
+   Ссылка на data.json: файл берётся из той же папки репозитория. Если не загрузится — показываются встроенные данные. */
 var DATA_URL="data.json";
 
 var CACHE="sovhelper:data:v6",canSave=true;
@@ -209,6 +222,7 @@ function loadRemote(){
   if(!DATA_URL)return;
   fetch(DATA_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(j){
     if(Array.isArray(j)&&j.length&&j.every(function(s){return s.id&&s.title&&Array.isArray(s.items);})){
+      if(!j.some(function(s){return s.id==="c-org";}))j.push(orgSec());
       DATA=j;try{localStorage.setItem(CACHE,JSON.stringify(j));}catch(e){}
       render();
     }
@@ -316,31 +330,34 @@ function clearQ(){$("q").value="";query="";$("sb").classList.remove("has");}
 $("q").addEventListener("input",function(){query=norm($("q").value.trim());$("sb").classList.toggle("has",!!$("q").value);render();});
 $("clr").onclick=function(){clearQ();render();$("q").focus();};
 if(EDIT_MODE){$("ed").style.display="";$("ed").onclick=function(){edit=!edit;this.textContent=edit?"Готово":"Правка";this.classList.toggle("on",edit);render();};}
+(function(){var g=$("garland");for(var i=0;i<24;i++)g.appendChild(document.createElement("i"));})();
+
+(function(){
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)return;
+  var c=$("snow"),x=c.getContext("2d"),f=[],N=70;
+  function rs(){c.width=innerWidth;c.height=innerHeight;}
+  rs();addEventListener("resize",rs);
+  var col=getComputedStyle(document.documentElement).getPropertyValue("--snow").trim()||"rgba(255,255,255,.92)";
+  for(var i=0;i<N;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.4,s:.4+Math.random()*1.1,d:Math.random()*Math.PI*2,w:.003+Math.random()*.01});
+  (function tick(){
+    x.clearRect(0,0,c.width,c.height);
+    x.fillStyle=col;
+    f.forEach(function(p){
+      p.y+=p.s;p.d+=p.w;p.x+=Math.sin(p.d)*.6;
+      if(p.y>c.height+4){p.y=-6;p.x=Math.random()*c.width;}
+      if(p.x>c.width+4)p.x=-4;if(p.x<-4)p.x=c.width+4;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill();
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+
+(function(){var e=$("visits");if(!e)return;
+  fetch("https://abacus.jasoncameron.dev/sovietmobilehelper/hits").then(function(r){return r.ok?r.json():Promise.reject();}).then(function(n){if(typeof n==="number")e.textContent="👥 Посетителей: "+n;}).catch(function(){e.style.display="none";});
+})();
+
 render();
 loadRemote();
-
-/* ===== СНЕГ ===== */
-function snow(){
-  for(var i=0;i<28;i++){
-    var f=mk("div","flake"),s=2+Math.random()*3,d=6+Math.random()*9;
-    f.style.width=f.style.height=s.toFixed(1)+"px";
-    f.style.left=(Math.random()*100).toFixed(2)+"vw";
-    f.style.opacity=(.35+Math.random()*.5).toFixed(2);
-    f.style.animationDuration=d.toFixed(1)+"s";
-    f.style.animationDelay=(-Math.random()*d).toFixed(1)+"s";
-    document.body.appendChild(f);
-  }
-}
-try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)snow();}catch(e){}
-
-/* ===== СЧЁТЧИК ПОСЕТИТЕЛЕЙ (Abacus, без регистрации) ===== */
-(function(){
-  var el=$("vc");if(!el)return;
-  fetch("https://abacus.jasoncameron.dev/hit/sovietmobile_helper_visits_x7",{cache:"no-store"})
-    .then(function(r){return r.ok?r.json():Promise.reject(0);})
-    .then(function(j){if(j&&typeof j.value==="number"){el.textContent=j.value.toLocaleString("ru-RU");}else{throw 0;}})
-    .catch(function(){var w=$("vcwrap");if(w)w.style.display="none";});
-})();
 </script>
 </body>
 </html>
