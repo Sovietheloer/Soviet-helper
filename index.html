@@ -3,40 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Хелпер Soviet Mobile</title>
+<title>Хелпер Soviet Mobile ❄</title>
 <meta name="description" content="Справочник сервера Soviet Mobile: список игровых команд (общие, транспорт, дом, бизнес, такси, лидеры, семья, организации) и краткие правила с наказаниями, быстрый поиск, например DM покажет наказание. Удобно открывать на телефоне, похож на вики или шпаргалку игрока.">
+<meta name="author" content="D.Rayan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f7fd; --surface:#ffffff; --line:#cdd9e8; --text:#18263c; --muted:#5d7291;
-  --red:#2f9e44; --red-ink:#ffffff; --brass:#b8860b;
+  --bg:#0d1524; --surface:#16233a; --line:#2c3d5e; --text:#eef4ff; --muted:#9fb0c9;
+  --red:#2fae63; --red-ink:#ffffff; --brass:#e8c56a;
+  --ice:#dff0ff;
   --head:"Oswald","Arial Narrow",Impact,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:light;
+  color-scheme:dark;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0d1626; --surface:#16233a; --line:#2b3d5e; --text:#eaf2ff; --muted:#96a8c8;
-    --red:#2ea043; --red-ink:#ffffff; --brass:#e0b04a; color-scheme:dark;
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#e8f1fa; --surface:#f8fbff; --line:#c5d6e8; --text:#14233a; --muted:#5d7290;
+    --red:#2e8f57; --red-ink:#ffffff; --brass:#8a6410; --ice:#ffffff; color-scheme:light;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0d1626; --surface:#16233a; --line:#2b3d5e; --text:#eaf2ff; --muted:#96a8c8;
-  --red:#2ea043; --red-ink:#ffffff; --brass:#e0b04a; color-scheme:dark;
+  --bg:#0d1524; --surface:#16233a; --line:#2c3d5e; --text:#eef4ff; --muted:#9fb0c9;
+  --red:#2fae63; --red-ink:#ffffff; --brass:#e8c56a; --ice:#dff0ff; color-scheme:dark;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--red);padding:12px 14px 0}
-h1{margin:0 0 10px;font:700 22px/1.1 var(--head);letter-spacing:.02em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(180deg,#13203a,var(--bg));border-bottom:3px solid var(--red);padding:12px 14px 0}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;
+  background:radial-gradient(circle at 12px -7px,var(--ice) 11px,transparent 12px) repeat-x;
+  background-size:26px 12px;opacity:.9}
+h1{margin:0 0 10px;font:700 22px/1.1 var(--head);letter-spacing:.02em;text-shadow:0 0 14px rgba(232,197,106,.35)}
 h1 span{color:var(--red)}
-.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:0 12px}
-.search:focus-within{border-color:var(--red)}
+h1 .flak{color:var(--brass);text-shadow:0 0 10px rgba(232,197,106,.8);animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+.by{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+.by u{font-weight:700}
+.nb{background:linear-gradient(90deg,rgba(232,197,106,.14),rgba(232,197,106,.04));border:1px solid rgba(232,197,106,.4);border-radius:6px;color:var(--brass);font:500 14px var(--body);text-align:center;padding:7px 10px;margin:10px 0 0}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:0 12px;margin-top:10px}
+.search:focus-within{border-color:var(--brass)}
 .search input{flex:1;min-width:0;height:46px;border:0;background:transparent;color:var(--text);font:inherit;outline:none}
 .search button{border:0;background:transparent;color:var(--muted);font-size:22px;padding:6px;display:none}
 .search.has button{display:block}
@@ -44,34 +54,28 @@ nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none
 nav::-webkit-scrollbar{display:none}
 nav button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:500 15px var(--head);letter-spacing:.03em;padding:8px 14px;border-radius:6px}
 nav button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
-main{padding:12px 14px 40px;max-width:640px;margin:0 auto}
+main{padding:12px 14px 20px;max-width:640px;margin:0 auto}
 .note{background:var(--surface);border-left:4px solid var(--brass);padding:10px 12px;margin:0 0 12px;color:var(--muted);font-size:14px;border-radius:0 6px 6px 0}
-.sec{margin:18px 0 6px;font:500 13px var(--head);color:var(--brass);letter-spacing:.04em}
 .item{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;margin-bottom:8px;overflow:hidden}
 .item button{all:unset;display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
-.item button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.item button:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
 .item .t{flex:1;font-weight:600;overflow-wrap:anywhere}
 .item .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 7px;white-space:nowrap}
-.item .chev{color:var(--red);transition:transform .15s}
+.item .chev{color:var(--brass);transition:transform .15s}
 .item.open .chev{transform:rotate(90deg)}
 .item .d{display:none;padding:0 14px 14px;color:var(--text);white-space:pre-line}
 .item.open .d{display:block}
 .item .d b{color:var(--brass)}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
-mark{background:var(--brass);color:var(--bg);border-radius:2px;padding:0 2px}
-@media (prefers-reduced-motion:reduce){.item .chev{transition:none}}
+mark{background:var(--brass);color:#1c1408;border-radius:2px;padding:0 2px}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .top h1{margin:0;font-size:19px;min-width:0}
-.by{color:var(--brass);font:600 13px var(--body);white-space:nowrap}
-footer{margin:26px 0 30px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
-footer a{color:var(--brass);font-weight:600}
-#vcwrap{display:none}
-.tb{display:flex;gap:6px;flex:none}
+.tb{display:flex;gap:6px;flex:none;align-items:center}
 .b{border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:600 14px var(--body);padding:9px 13px;border-radius:6px}
 .b.pri{background:var(--red);border-color:var(--red);color:var(--red-ink)}
-.b.danger{border-color:var(--red);color:var(--red)}
-.b.on{background:var(--brass);border-color:var(--brass);color:var(--bg)}
+.b.danger{border-color:#c0392b;color:#e46a5e}
+.b.on{background:var(--brass);border-color:var(--brass);color:#1c1408}
 #ed{display:none}
 .groups{display:flex;gap:6px;margin-top:10px}
 .groups button{flex:1;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:700 15px var(--head);letter-spacing:.04em;padding:8px;border-radius:6px}
@@ -80,7 +84,7 @@ footer a{color:var(--brass);font-weight:600}
 .row .t{font-weight:700;color:var(--brass);overflow-wrap:anywhere}
 .row .d2{margin-top:2px}
 .t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.item .tag.hit{border-color:var(--red);color:var(--red);font-weight:700;font-size:13px}
+.item .tag.hit{border-color:var(--brass);color:var(--brass);font-weight:700;font-size:13px}
 .acts{display:flex;gap:8px;padding:0 14px 12px}
 .row .acts{padding:10px 0 0}
 .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -91,15 +95,36 @@ footer a{color:var(--brass);font-weight:600}
 .box label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
 .box input,.box textarea,.box select{display:block;width:100%;margin-top:4px;padding:10px;font:16px var(--body);color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:6px}
 .mact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:2000;overflow:hidden}
-#snow span{position:absolute;top:-5vh;display:block;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(120,150,200,.55);animation-name:snfall;animation-timing-function:linear;animation-iteration-count:infinite}
-@keyframes snfall{from{transform:translate3d(0,-8vh,0)}to{transform:translate3d(-5vw,114vh,0)}}
+
+.snow{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#ffffff;
+  box-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px rgba(130,170,235,.9);
+  animation-name:sfall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes sfall{from{transform:translate(0,-6vh)}to{transform:translate(var(--sw,0px),112vh)}}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .snow i{background:#cfe4ff;box-shadow:0 0 5px rgba(120,160,220,.9)}
+}
+
+footer{max-width:640px;margin:0 auto;padding:0 14px 8px}
+.fin{text-align:center;color:var(--brass);font-size:14px}
+.fin2{text-align:center;color:var(--muted);font-size:13px;margin-top:3px}
+.fin2 a{color:var(--brass)}
+#vis{margin-top:4px;color:var(--muted)}
+#vis b{color:var(--brass)}
+.drift{position:relative;height:74px;margin:6px -14px -8px;pointer-events:none;overflow:hidden}
+.drift::before,.drift::after{content:"";position:absolute;bottom:-18px;border-radius:50%;background:var(--ice);opacity:.95}
+.drift::before{left:-40px;width:60%;height:56px}
+.drift::after{right:-30px;width:55%;height:64px;bottom:-24px;opacity:.8}
+.drift svg{position:absolute;bottom:26px;z-index:1}
+.drift .t1{left:8%}
+.drift .t2{right:14%;transform:scale(.7)}
 </style>
 </head>
 <body>
-<div id="snow" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <header>
-  <div class="top"><h1>Хелпер <span>Soviet Mobile</span></h1><a class="by" href="https://vk.ru/utkacha" target="_blank" rel="noopener">By <u>D.Rayan</u></a><div class="tb"><button id="ed" class="b">Правка</button></div></div>
+  <div class="top"><h1>Хелпер <span>Soviet Mobile</span> <span class="flak">❄</span></h1>
+    <div class="tb"><a class="b by" href="https://vk.ru/utkacha" target="_blank" rel="noopener">By <u>D.Rayan</u></a><button id="ed" class="b">Правка</button></div></div>
   <div class="search" id="sb">
     <input id="q" type="search" placeholder="Поиск: команда, термин, наказание" autocomplete="off" enterkeyhint="search" aria-label="Поиск">
     <button id="clr" aria-label="Очистить поиск">×</button>
@@ -107,8 +132,20 @@ footer a{color:var(--brass);font-weight:600}
   <div class="groups" id="groups"></div>
   <nav id="tabs" role="tablist"></nav>
 </header>
-<main><div id="note"></div><div id="bar"></div><div id="list"></div></main>
-<footer>❄ Новый год в Soviet Mobile ❄ · Справочник <a href="https://vk.ru/utkacha" target="_blank" rel="noopener"><u>By D.Rayan</u></a><span id="vcwrap"> · 👥 Посетителей: <b id="vcn"></b></span></footer>
+<main>
+<div class="nb">🎄 С наступающим Новым годом! Пусть удача будет с тобой в Soviet Mobile ❄</div>
+<div id="note"></div><div id="bar"></div><div id="list"></div>
+</main>
+<footer>
+  <div class="fin">❄ Новый год в Soviet Mobile ❄</div>
+  <div class="fin2">Справочник By <a href="https://vk.ru/utkacha" target="_blank" rel="noopener"><u>D.Rayan</u></a>
+    <div id="vis" style="display:none">👥 Посетителей: <b>0</b></div>
+  </div>
+  <div class="drift" aria-hidden="true">
+    <svg class="t1" width="26" height="34" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1 L15.5 10 L13 10 L17.5 17.5 L2.5 17.5 L7 10 L4.5 10 Z" fill="#2f7a4d"/><rect x="8.7" y="17.5" width="2.6" height="4" rx="1" fill="#6b4a2b"/></svg>
+    <svg class="t2" width="26" height="34" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1 L15.5 10 L13 10 L17.5 17.5 L2.5 17.5 L7 10 L4.5 10 Z" fill="#2f7a4d"/><rect x="8.7" y="17.5" width="2.6" height="4" rx="1" fill="#6b4a2b"/></svg>
+  </div>
+</footer>
 <script>
 function P(a){return a.map(function(l){var i=l.indexOf("|");return {t:l.slice(0,i),d:l.slice(i+1)};});}
 var CMDS = [
@@ -196,7 +233,7 @@ var RULES = [
   ]}
 ];
 /* ===== ОБЩИЕ ДАННЫЕ =====
-   Ссылка на data.json рядом с этой страницей (тот же репозиторий). Пока файл не загружен — показываются встроенные данные ниже. */
+   Файл data.json лежит рядом с index.html в том же репозитории. Если его нет или он не читается — работают встроенные данные. */
 var DATA_URL="data.json";
 
 var CACHE="sovhelper:data:v6",canSave=true;
@@ -206,18 +243,20 @@ var DEFAULT=null,DATA=null;
 var EDIT_MODE=/[?&]edit=1/.test(location.search);
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function buildDefault(){var r=RULES.map(function(s){s=clone(s);s.group="rules";return s;});return CMDS.concat(r);}
+function ensureOrg(){
+  for(var i=0;i<DATA.length;i++){if(DATA[i].id==="c-org")return;}
+  for(var j=0;j<CMDS.length;j++){if(CMDS[j].id==="c-org"){DATA.push(clone(CMDS[j]));return;}}
+}
 try{var raw=localStorage.getItem(CACHE);if(raw){var pp=JSON.parse(raw);if(Array.isArray(pp)&&pp.length)DATA=pp;}}catch(e){}
 if(!DATA)DATA=buildDefault();
 function save(){try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){canSave=false;}}
 function loadRemote(){
-  if(!DATA_URL)return;
   fetch(DATA_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(j){
     if(Array.isArray(j)&&j.length&&j.every(function(s){return s.id&&s.title&&Array.isArray(s.items);})){
-      if(!j.some(function(s){return s.id==="c-org";}))j.push(CMDS.filter(function(s){return s.id==="c-org";})[0]);
-      DATA=j;try{localStorage.setItem(CACHE,JSON.stringify(j));}catch(e){}
+      DATA=j;ensureOrg();try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){}
       render();
     }
-  }).catch(function(){/* нет сети — остаётся локальная копия */});
+  }).catch(function(){/* нет сети или файла — остаётся локальная копия */});
 }
 
 var group="cmd",cur=null,query="",edit=false;
@@ -323,29 +362,35 @@ $("clr").onclick=function(){clearQ();render();$("q").focus();};
 if(EDIT_MODE){$("ed").style.display="";$("ed").onclick=function(){edit=!edit;this.textContent=edit?"Готово":"Правка";this.classList.toggle("on",edit);render();};}
 render();
 loadRemote();
-/* ===== СНЕГ: простые CSS-анимации, работают всегда ===== */
-(function(){try{
-  var host=$("snow");if(!host)return;
+/* ===== Снегопад: белые снежинки, работают всегда и в любой теме ===== */
+(function(){
+  var s=$("snow");if(!s)return;
   for(var i=0;i<44;i++){
-    var s=document.createElement("span");
-    var size=2.4+Math.random()*3.4;
-    s.style.width=size.toFixed(1)+"px";
-    s.style.height=size.toFixed(1)+"px";
-    s.style.left=(Math.random()*100).toFixed(2)+"%";
-    s.style.opacity=(0.5+Math.random()*0.5).toFixed(2);
-    var dur=(6+Math.random()*9).toFixed(2);
-    s.style.animationDuration=dur+"s";
-    s.style.animationDelay=(-Math.random()*parseFloat(dur)).toFixed(2)+"s";
-    host.appendChild(s);
+    var f=document.createElement("i");
+    var sz=3+Math.random()*7;
+    f.style.left=(Math.random()*100).toFixed(2)+"vw";
+    f.style.width=sz.toFixed(1)+"px";f.style.height=sz.toFixed(1)+"px";
+    f.style.setProperty("--sw",((Math.random()*70-35)|0)+"px");
+    f.style.opacity=(0.35+Math.random()*0.65).toFixed(2);
+    var dur=7+Math.random()*13;
+    f.style.animationDuration=dur.toFixed(1)+"s";
+    f.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
+    s.appendChild(f);
   }
-}catch(e){}})();
-/* ===== СЧЁТЧИК ПОСЕТИТЕЛЕЙ (Abacus, без регистрации) ===== */
-(function(){try{
-  fetch("https://abacus.jasoncameron.dev/hit/soviet-mobile-helper/visits",{cache:"no-store"})
-    .then(function(r){return r.ok?r.text():Promise.reject(0);})
-    .then(function(t){var n=parseInt(t,10);if(isFinite(n)){$("vcn").textContent=n;$("vcwrap").style.display="";}})
-    .catch(function(){});
-}catch(e){}})();
+})();
+/* ===== Счётчик посетителей (Abacus, без регистрации). Считает открытия страницы у всех гостей ===== */
+(function(){
+  var v=$("vis");if(!v)return;
+  try{
+    fetch("https://abacus.jasoncameron.dev/hit/sovhelper-ny2027/visits",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j&&j.val!=null){v.querySelector("b").textContent=j.val;v.style.display="";}
+      else{v.style.display="none";}
+    })
+    .catch(function(){v.style.display="none";});
+  }catch(e){v.style.display="none";}
+})();
 </script>
 </body>
 </html>
