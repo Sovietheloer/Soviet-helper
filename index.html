@@ -1,42 +1,37 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Хелпер Soviet Mobile</title>
-<meta name="description" content="Справочник сервера Soviet Mobile: список игровых команд (общие, транспорт, дом, бизнес, такси, лидеры, семья, организации) и краткие правила с наказаниями, быстрый поиск, например DM покажет наказание. Удобно открывать на телефоне, похож на вики или шпаргалку игрока. Справочник By D.Rayan.">
+<meta name="description" content="Справочник сервера Soviet Mobile: список игровых команд (общие, транспорт, дом, бизнес, такси, лидеры, семья, организации) и краткие правила с наказаниями, быстрый поиск, например DM покажет наказание. Удобно открывать на телефоне, похож на вики или шпаргалку игрока.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2f6fb; --surface:#ffffff; --line:#c8d5e4; --text:#1b2733; --muted:#5d6f85;
-  --red:#1f8f4e; --red-ink:#ffffff; --brass:#9a7516;
+  --bg:#0e1a2b; --surface:#152640; --line:#2c4260; --text:#eaf2ff; --muted:#9db4d4;
+  --red:#2fae63; --red-ink:#ffffff; --brass:#e6c15a; --flake:#ffffff;
   --head:"Oswald","Arial Narrow",Impact,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:light;
+  color-scheme:dark;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b1626; --surface:#12233a; --line:#24384f; --text:#eef4fc; --muted:#9db1c9;
-    --red:#2fae5f; --red-ink:#08131f; --brass:#e8c35a; color-scheme:dark;
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#eaf1f8; --surface:#ffffff; --line:#c7d5e6; --text:#1d2b3f; --muted:#5d7189;
+    --red:#2b9d5a; --red-ink:#ffffff; --brass:#a9772c; --flake:#8fb3d9; color-scheme:light;
   }
 }
-:root[data-theme="dark"]{
-  --bg:#0b1626; --surface:#12233a; --line:#24384f; --text:#eef4fc; --muted:#9db1c9;
-  --red:#2fae5f; --red-ink:#08131f; --brass:#e8c35a; color-scheme:dark;
-}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.garland{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:7px;z-index:9;
-  background:repeating-linear-gradient(90deg,#e6483d 0 34px,#f2a03d 34px 68px,#f5d34c 68px 102px,#3fae5a 102px 136px,#3f8fd6 136px 170px,#9a5fd0 170px 204px)}
-header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 7px);z-index:5;background:var(--bg);border-bottom:3px solid var(--red);padding:12px 14px 0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--red);padding:12px 14px 0}
 h1{margin:0 0 10px;font:700 22px/1.1 var(--head);letter-spacing:.02em}
-h1 span{color:var(--red)}
+h1 span{color:var(--brass)}
+.garland{height:6px;border-radius:3px;margin:10px 0 0;background:repeating-linear-gradient(90deg,#e5484d 0 24px,#e6c15a 24px 48px,#2fae63 48px 72px,#3b82f6 72px 96px)}
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:0 12px}
 .search:focus-within{border-color:var(--red)}
 .search input{flex:1;min-width:0;height:46px;border:0;background:transparent;color:var(--text);font:inherit;outline:none}
@@ -46,7 +41,7 @@ nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none
 nav::-webkit-scrollbar{display:none}
 nav button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:500 15px var(--head);letter-spacing:.03em;padding:8px 14px;border-radius:6px}
 nav button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
-main{padding:12px 14px 40px;max-width:640px;margin:0 auto}
+main{padding:12px 14px 20px;max-width:640px;margin:0 auto}
 .note{background:var(--surface);border-left:4px solid var(--brass);padding:10px 12px;margin:0 0 12px;color:var(--muted);font-size:14px;border-radius:0 6px 6px 0}
 .sec{margin:18px 0 6px;font:500 13px var(--head);color:var(--brass);letter-spacing:.04em}
 .item{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;margin-bottom:8px;overflow:hidden}
@@ -65,9 +60,8 @@ mark{background:var(--brass);color:var(--bg);border-radius:2px;padding:0 2px}
 
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .top h1{margin:0;font-size:19px;min-width:0}
-.tb{display:flex;gap:6px;flex:none;align-items:center}
-.auth{font:600 13px var(--body);color:var(--muted);white-space:nowrap}
-.auth a{color:var(--brass);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tb{display:flex;gap:8px;align-items:center;flex:none}
+.author{color:var(--brass);font:600 13px var(--body);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .b{border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:600 14px var(--body);padding:9px 13px;border-radius:6px}
 .b.pri{background:var(--red);border-color:var(--red);color:var(--red-ink)}
 .b.danger{border-color:var(--red);color:var(--red)}
@@ -91,25 +85,26 @@ mark{background:var(--brass);color:var(--bg);border-radius:2px;padding:0 2px}
 .box label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
 .box input,.box textarea,.box select{display:block;width:100%;margin-top:4px;padding:10px;font:16px var(--body);color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:6px}
 .mact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.foot{max-width:640px;margin:0 auto;padding:0 14px 34px;text-align:center;color:var(--muted);font-size:14px}
-.foot a{color:var(--brass);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-#snow{position:fixed;inset:0;z-index:60;pointer-events:none}
+footer{padding:6px 14px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+.flake{position:fixed;top:-12px;border-radius:50%;background:var(--flake);opacity:.7;pointer-events:none;z-index:60;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
 </style>
 </head>
 <body>
-<div class="garland" aria-hidden="true"></div>
 <header>
-  <div class="top"><h1>Хелпер <span>Soviet Mobile</span> ❄</h1><div class="tb"><span class="auth">By <a href="https://vk.ru/utkacha" target="_blank" rel="noopener">D.Rayan</a></span><button id="ed" class="b">Правка</button></div></div>
+  <div class="top"><h1>Хелпер <span>Soviet Mobile ❄</span></h1><div class="tb"><a class="author" href="https://vk.ru/utkacha" target="_blank" rel="noopener">By D.Rayan</a><button id="ed" class="b">Правка</button></div></div>
   <div class="search" id="sb">
     <input id="q" type="search" placeholder="Поиск: команда, термин, наказание" autocomplete="off" enterkeyhint="search" aria-label="Поиск">
     <button id="clr" aria-label="Очистить поиск">×</button>
   </div>
+  <div class="garland"></div>
   <div class="groups" id="groups"></div>
   <nav id="tabs" role="tablist"></nav>
 </header>
 <main><div id="note"></div><div id="bar"></div><div id="list"></div></main>
-<footer class="foot">❄ Новый год в Soviet Mobile ❄ · Справочник By <a href="https://vk.ru/utkacha" target="_blank" rel="noopener">D.Rayan</a></footer>
-<canvas id="snow" aria-hidden="true"></canvas>
+<footer>❄ Новый год в Soviet Mobile ❄ · Справочник <a href="https://vk.ru/utkacha" target="_blank" rel="noopener">By D.Rayan</a><span id="vcwrap"> · 👥 Посетителей: <span id="vc">…</span></span></footer>
 <script>
 function P(a){return a.map(function(l){var i=l.indexOf("|");return {t:l.slice(0,i),d:l.slice(i+1)};});}
 var CMDS = [
@@ -197,26 +192,24 @@ var RULES = [
   ]}
 ];
 /* ===== ОБЩИЕ ДАННЫЕ =====
-   Ссылка на data.json в этой же папке репозитория. Если файла нет или он не читается — показываются встроенные данные ниже. */
+   data.json берётся из той же папки репозитория; если его нет или он не читается — работают встроенные данные выше. */
 var DATA_URL="data.json";
-var ORG={id:"c-org",group:"cmd",flat:true,title:"Организации",items:P(["/r|Полиция: РП рация","/rn|Полиция: NonRP рация","/cuff|Полиция: надеть наручники","/uncuff|Полиция: снять наручники","/su|Полиция: объявить в розыск"])};
 
-var CACHE="sovhelper:data:v5",canSave=true;
+var CACHE="sovhelper:data:v6",canSave=true;
 var GROUPS=[{id:"cmd",title:"Команды"},{id:"rules",title:"Правила"}];
 var AL={"дм":"dm","dm":"дм","мг":"mg","mg":"мг","пг":"pg","pg":"пг","дб":"db","db":"дб","тк":"tk","tk":"тк","ск":"sk","sk":"ск","рк":"rk","rk":"рк","орп":"orp","orp":"орп","зз":"зелен"};
 var DEFAULT=null,DATA=null;
 var EDIT_MODE=/[?&]edit=1/.test(location.search);
 function clone(o){return JSON.parse(JSON.stringify(o));}
-function ensureOrg(a){if(!a.some(function(s){return s.id==="c-org";}))a.push(clone(ORG));return a;}
 function buildDefault(){var r=RULES.map(function(s){s=clone(s);s.group="rules";return s;});return CMDS.concat(r);}
 try{var raw=localStorage.getItem(CACHE);if(raw){var pp=JSON.parse(raw);if(Array.isArray(pp)&&pp.length)DATA=pp;}}catch(e){}
 if(!DATA)DATA=buildDefault();
 function save(){try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){canSave=false;}}
 function loadRemote(){
-  if(!DATA_URL||DATA_URL.indexOf("ВСТАВЬ")===0)return;
+  if(!DATA_URL)return;
   fetch(DATA_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(j){
     if(Array.isArray(j)&&j.length&&j.every(function(s){return s.id&&s.title&&Array.isArray(s.items);})){
-      DATA=ensureOrg(j);try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){}
+      DATA=j;try{localStorage.setItem(CACHE,JSON.stringify(j));}catch(e){}
       render();
     }
   }).catch(function(){/* нет сети — остаётся локальная копия */});
@@ -326,21 +319,27 @@ if(EDIT_MODE){$("ed").style.display="";$("ed").onclick=function(){edit=!edit;thi
 render();
 loadRemote();
 
-/* ===== Снег ===== */
+/* ===== СНЕГ ===== */
+function snow(){
+  for(var i=0;i<28;i++){
+    var f=mk("div","flake"),s=2+Math.random()*3,d=6+Math.random()*9;
+    f.style.width=f.style.height=s.toFixed(1)+"px";
+    f.style.left=(Math.random()*100).toFixed(2)+"vw";
+    f.style.opacity=(.35+Math.random()*.5).toFixed(2);
+    f.style.animationDuration=d.toFixed(1)+"s";
+    f.style.animationDelay=(-Math.random()*d).toFixed(1)+"s";
+    document.body.appendChild(f);
+  }
+}
+try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)snow();}catch(e){}
+
+/* ===== СЧЁТЧИК ПОСЕТИТЕЛЕЙ (Abacus, без регистрации) ===== */
 (function(){
-  var c=$("snow");if(!c||!c.getContext)return;
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  var x=c.getContext("2d"),w,h,fl=[],i;
-  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;}
-  rs();addEventListener("resize",rs);
-  for(i=0;i<60;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.2,s:.4+Math.random()*1.2,d:Math.random()*6.28});
-  var dark=document.documentElement.getAttribute("data-theme")!=="light"||window.matchMedia("(prefers-color-scheme: dark)").matches;
-  x.fillStyle=dark?"rgba(255,255,255,.85)":"rgba(90,140,200,.65)";
-  (function dr(){
-    x.clearRect(0,0,w,h);
-    fl.forEach(function(f){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>h+4){f.y=-4;f.x=Math.random()*w;}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill();});
-    requestAnimationFrame(dr);
-  })();
+  var el=$("vc");if(!el)return;
+  fetch("https://abacus.jasoncameron.dev/hit/sovietmobile_helper_visits_x7",{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():Promise.reject(0);})
+    .then(function(j){if(j&&typeof j.value==="number"){el.textContent=j.value.toLocaleString("ru-RU");}else{throw 0;}})
+    .catch(function(){var w=$("vcwrap");if(w)w.style.display="none";});
 })();
 </script>
 </body>
