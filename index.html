@@ -3,237 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Советский помощник — справочник</title>
+<title>Хелпер Soviet Mobile</title>
 <style>
-  :root {
-    --bg: #0f1115;
-    --panel: #1a1d23;
-    --panel2: #23272f;
-    --text: #e8eaf0;
-    --muted: #9aa1ad;
-    --accent: #d43535;
-    --border: #2c313b;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "PT Sans", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
-    min-height: 100vh;
-  }
-  header {
-    background: var(--panel);
-    border-bottom: 2px solid var(--accent);
-    padding: 18px 16px;
-    text-align: center;
-  }
-  header h1 {
-    font-size: 26px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  header h1 span { color: var(--accent); }
-  header p { color: var(--muted); margin-top: 4px; font-size: 14px; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
-  .search-box { position: relative; margin-bottom: 8px; }
-  .search-box svg {
-    position: absolute; left: 14px; top: 50%;
-    transform: translateY(-50%); width: 18px; height: 18px;
-    stroke: var(--muted); fill: none; stroke-width: 2;
-  }
-  #search {
-    width: 100%;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
-    font: inherit;
-    padding: 13px 14px 13px 44px;
-    outline: none;
-    transition: border-color .2s;
-  }
-  #search:focus { border-color: var(--accent); }
-  .count { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 14px;
-    transition: border-color .2s, transform .2s;
-  }
-  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .card h3 { font-size: 18px; margin-bottom: 6px; }
-  .card h3 .tag {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    font-size: 11px;
-    border-radius: 6px;
-    padding: 2px 8px;
-    vertical-align: middle;
-    margin-left: 8px;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-  }
-  .card p, .card li { color: var(--muted); }
-  .card ul { margin: 6px 0 0 20px; }
-  .card li { margin-bottom: 3px; }
-  .kv { margin-top: 8px; }
-  .kv div { display: flex; gap: 8px; padding: 3px 0; border-top: 1px dashed var(--border); }
-  .kv div:first-child { border-top: none; }
-  .kv b { color: var(--text); font-weight: normal; white-space: nowrap; }
-  .empty {
-    text-align: center;
-    color: var(--muted);
-    background: var(--panel);
-    border: 1px dashed var(--border);
-    border-radius: 12px;
-    padding: 32px 16px;
-  }
-  .error {
-    text-align: center;
-    background: var(--panel);
-    border: 1px solid var(--accent);
-    border-radius: 12px;
-    padding: 28px 16px;
-    margin-top: 12px;
-  }
-  .error b { color: var(--accent); display: block; margin-bottom: 6px; font-size: 18px; }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    padding: 24px 16px;
-    border-top: 1px solid var(--border);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
+:root{--bg:#121110;--card:#1b1a17;--card2:#171614;--line:#2a2823;--red:#d3452e;--amber:#f0a832;--txt:#e8e5df;--mut:#9a958c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"PT Sans",Arial,sans-serif;font-size:16px;line-height:1.45}
+header{padding:18px 16px 14px;border-bottom:3px solid var(--red)}
+header h1{font-size:26px;font-weight:700}
+header h1 .red{color:var(--red)}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 30px}
+.search-wrap{padding-top:14px}
+#search{width:100%;padding:12px 14px;background:#1c1b18;border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:16px;outline:none}
+#search:focus{border-color:var(--amber)}
+.tabs{display:flex;gap:10px;margin:14px 0 12px}
+.tab{flex:0 0 auto;padding:10px 22px;background:transparent;border:2px solid var(--line);border-radius:8px;color:var(--txt);font-size:17px;font-weight:700;cursor:pointer;transition:border-color .15s}
+.tab.active{border-color:var(--amber)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 18px;background:var(--card2);border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
+.chip.active{background:var(--red);border-color:var(--red)}
+.divider{border-top:3px solid var(--red);margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;transition:border-color .15s}
+.card:hover{border-color:#3a372f}
+.card .cmd{color:var(--amber);font-weight:700;font-size:18px;margin-bottom:4px}
+.card .desc{color:var(--txt);font-size:16px}
+.card .punish{color:#e0b070;font-size:14px;margin-top:6px}
+.msg{padding:30px 10px;text-align:center;color:var(--mut);font-size:16px}
+.msg.err{color:#e07a6a}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Советский <span>помощник</span></h1>
-  <p>Helper Soviet mobile — мобильный справочник</p>
-</header>
+<header><h1>Хелпер <span class="red">Soviet Mobile</span></h1></header>
 <div class="wrap">
-  <div class="search-box">
-    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-    <input id="search" type="search" placeholder="Поиск по записям..." autocomplete="off">
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Поиск: команда, термин, наказание" autocomplete="off">
   </div>
-  <div class="count" id="count">Записей: 0</div>
-  <div id="list"><div class="empty">Загрузка...</div></div>
+  <div class="tabs">
+    <button class="tab active" id="tab-cmd">Команды</button>
+    <button class="tab" id="tab-rules">Правила</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="divider"></div>
+  <main id="list"></main>
 </div>
-<footer>Данные берутся из файла data.json репозитория Soviet-helper</footer>
 <script>
-(function () {
-  var list = document.getElementById('list');
-  var count = document.getElementById('count');
-  var search = document.getElementById('search');
-  var items = [];
-
-  function textOf(v) {
-    if (v === null || v === undefined) return '';
-    if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') return String(v);
-    if (Array.isArray(v)) return v.map(textOf).filter(Boolean).join(', ');
-    return '';
+var ID_MAP={'c-gen':'Общие','c-car':'Транспорт','c-house':'Дом','c-home':'Дом','c-biz':'Бизнес','c-bus':'Бизнес','c-job':'Работа','c-farm':'Работа','c-gov':'Государство','c-fam':'Семья','c-chat':'Чат','c-admin':'Администрация','c-help':'Помощь','c-phone':'Телефон','c-money':'Финансы','c-other':'Прочее','c-clothes':'Одежда','c-guns':'Оружие'};
+function fld(o,names){for(var i=0;i<names.length;i++){var v=o[names[i]];if(v!==null&&v!==undefined&&v!=='')return v;}return null;}
+function normType(node,fallback){var g=String(node.group||node.type||'').toLowerCase();if(/rule|правил/.test(g))return 'rule';return fallback||'cmd';}
+function walk(node,cat,out,type){
+  if(Array.isArray(node)){for(var i=0;i<node.length;i++)walk(node[i],cat,out,type);return;}
+  if(!node||typeof node!=='object')return;
+  var kids=Array.isArray(node.children)?node.children:(Array.isArray(node.items)?node.items:(Array.isArray(node.commands)?node.commands:(Array.isArray(node.rules)?node.rules:[])));
+  var name=fld(node,['name','title','cmd','command','command_name','label']);
+  var childType=Array.isArray(node.rules)?'rule':type;
+  var myCat=cat||ID_MAP[node.id]||fld(node,['category','cat','label'])||null;
+  if(kids.length){walk(kids,myCat,out,childType);}
+  if(name){
+    var t=normType(node,type);
+    out.push({type:t,cat:t==='rule'?(myCat||'Общие'):(myCat||'Прочее'),name:String(name),
+      desc:fld(node,['desc','description','text','about','info'])||'',
+      punish:fld(node,['punish','punishment','penalty','sanction'])||''});
   }
-
-  function render(arr) {
-    if (!arr.length) {
-      list.innerHTML = '<div class="empty">Ничего не найдено по запросу</div>';
-      count.textContent = 'Записей: 0';
-      return;
-    }
-    list.innerHTML = '';
-    arr.forEach(function (it) {
-      var card = document.createElement('div');
-      card.className = 'card';
-      var h = document.createElement('h3');
-      h.textContent = it.title;
-      if (it.tag) {
-        var t = document.createElement('span');
-        t.className = 'tag';
-        t.textContent = it.tag;
-        h.appendChild(t);
-      }
-      card.appendChild(h);
-      if (it.desc) {
-        var p = document.createElement('p');
-        p.textContent = it.desc;
-        card.appendChild(p);
-      }
-      if (it.lines && it.lines.length) {
-        var ul = document.createElement('ul');
-        it.lines.forEach(function (ln) {
-          var li = document.createElement('li');
-          li.textContent = ln;
-          ul.appendChild(li);
-        });
-        card.appendChild(ul);
-      }
-      if (it.kv && it.kv.length) {
-        var kv = document.createElement('div');
-        kv.className = 'kv';
-        it.kv.forEach(function (pair) {
-          var row = document.createElement('div');
-          var b = document.createElement('b');
-          b.textContent = pair[0] + ':';
-          var s = document.createElement('span');
-          s.textContent = pair[1];
-          row.appendChild(b);
-          row.appendChild(s);
-          kv.appendChild(row);
-        });
-        card.appendChild(kv);
-      }
-      list.appendChild(card);
-    });
-    count.textContent = 'Записей: ' + arr.length;
+}
+function ingest(j){
+  var res={cmd:[],rule:[]};
+  if(Array.isArray(j)){walk(j,null,res.cmd,'cmd');return res;}
+  if(!j||typeof j!=='object')return res;
+  var keys=Object.keys(j);
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i],v=j[k];
+    if(v===null||typeof v!=='object')continue;
+    var t=/rule|правил/i.test(k)?'rule':'cmd';
+    walk(v,null,t==='rule'?res.rule:res.cmd,t);
   }
-
-  function normalize(it, i) {
-    var title = textOf(it.title || it.name || it.command || it.question || it.название || it.команда) || ('Запись ' + (i + 1));
-    var desc = textOf(it.description || it.desc || it.answer || it.text || it.описание || it.ответ);
-    var lines = [];
-    var kv = [];
-    Object.keys(it).forEach(function (k) {
-      if (['title','name','command','question','название','команда','description','desc','answer','text','описание','ответ','tag'].indexOf(k) !== -1) return;
-      var v = it[k];
-      if (Array.isArray(v)) {
-        var flat = v.map(textOf).filter(Boolean);
-        if (flat.length) lines = lines.concat(flat);
-      } else {
-        var s = textOf(v);
-        if (s) kv.push([k, s]);
-      }
-    });
-    return { title: title, desc: desc, tag: textOf(it.tag), lines: lines, kv: kv,
-      hay: (title + ' ' + desc + ' ' + lines.join(' ') + ' ' + kv.map(function(p){return p.join(' ');}).join(' ')).toLowerCase() };
+  return res;
+}
+var DATA={cmd:[],rule:[]},tab='cmd',cat='Все',q='';
+var list=document.getElementById('list'),chips=document.getElementById('chips'),search=document.getElementById('search');
+function showMsg(text,err){list.innerHTML='';var d=document.createElement('div');d.className='msg'+(err?' err':'');d.textContent=text;list.appendChild(d);}
+function renderChips(){
+  var set={};for(var i=0;i<DATA[tab].length;i++)set[DATA[tab][i].cat]=1;
+  var cats=['Все'];for(var c in set)if(c&&set[c])cats.push(c);
+  chips.innerHTML='';
+  for(var i=0;i<cats.length;i++){
+    (function(name){
+      var b=document.createElement('button');b.className='chip'+(name===cat?' active':'');b.textContent=name;
+      b.addEventListener('click',function(){cat=name;renderChips();renderList();});
+      chips.appendChild(b);
+    })(cats[i]);
   }
-
-  search.addEventListener('input', function () {
-    var q = search.value.trim().toLowerCase();
-    if (!q) { render(items); return; }
-    render(items.filter(function (it) { return it.hay.indexOf(q) !== -1; }));
+}
+function renderList(){
+  var items=DATA[tab].filter(function(it){
+    if(cat!=='Все'&&it.cat!==cat)return false;
+    if(q){var s=(it.name+' '+it.desc+' '+it.punish).toLowerCase();if(s.indexOf(q)===-1)return false;}
+    return true;
   });
-
-  fetch('data.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (data) {
-      var arr = Array.isArray(data) ? data : (data.items || data.data || data.records || []);
-      if (!Array.isArray(arr)) arr = [data];
-      items = arr.map(normalize);
-      render(items);
-    })
-    .catch(function () {
-      list.innerHTML = '<div class="error"><b>Не удалось загрузить data.json</b>Убедитесь, что файл data.json лежит в корне репозитория рядом с index.html, и обновите страницу.</div>';
-      count.textContent = '';
-    });
-})();
+  if(!items.length){showMsg(q?'Ничего не найдено':'Здесь пока пусто');return;}
+  list.innerHTML='';
+  for(var i=0;i<items.length;i++){
+    (function(it){
+      var card=document.createElement('div');card.className='card';
+      var t=document.createElement('div');t.className='cmd';t.textContent=it.name;card.appendChild(t);
+      if(it.desc){var d=document.createElement('div');d.className='desc';d.textContent=it.desc;card.appendChild(d);}
+      if(it.punish){var p=document.createElement('div');p.className='punish';p.textContent='Наказание: '+it.punish;card.appendChild(p);}
+      list.appendChild(card);
+    })(items[i]);
+  }
+}
+function setTab(t){tab=t;cat='Все';
+  document.getElementById('tab-cmd').classList.toggle('active',t==='cmd');
+  document.getElementById('tab-rules').classList.toggle('active',t==='rule');
+  renderChips();renderList();}
+document.getElementById('tab-cmd').addEventListener('click',function(){setTab('cmd');});
+document.getElementById('tab-rules').addEventListener('click',function(){setTab('rule');});
+search.addEventListener('input',function(){q=search.value.trim().toLowerCase();renderList();});
+fetch('data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+  DATA=ingest(j);
+  if(!DATA.cmd.length&&!DATA.rule.length){showMsg('data.json загрузился, но записей в нём не нашлось — пришли мне его содержимое, подгоню страницу.');return;}
+  setTab('cmd');
+}).catch(function(){showMsg('Не удалось загрузить data.json. Проверь, что файл лежит в репозитории рядом с index.html.',true);});
 </script>
 </body>
 </html>
