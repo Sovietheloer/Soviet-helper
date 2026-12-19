@@ -89,6 +89,9 @@ mark{background:var(--brass);color:#1c1408;border-radius:2px;padding:0 2px}
 .acts{display:flex;gap:8px;padding:0 14px 12px}
 .row .acts{padding:10px 0 0}
 .bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.scope{display:flex;gap:6px;margin-bottom:12px}
+.scope button{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:600 13px var(--body);padding:8px;border-radius:6px}
+.scope button[aria-selected="true"]{color:#1c1408;background:var(--brass);border-color:var(--brass)}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .box{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-top:3px solid var(--red);border-radius:10px 10px 0 0;padding:16px}
 .box h2{margin:0 0 10px;font:700 20px var(--head)}
@@ -135,7 +138,7 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 8px}
 </header>
 <main>
 <div class="nb">🎄 С наступающим Новым годом! Пусть удача будет с тобой в Soviet Mobile ❄</div>
-<div id="note"></div><div id="bar"></div><div id="list"></div>
+<div id="note"></div><div id="bar"></div><div class="scope" id="scope" style="display:none"></div><div id="list"></div>
 </main>
 <footer>
   <div class="fin">❄ Новый год в Soviet Mobile ❄</div>
@@ -151,7 +154,7 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 8px}
 function P(a){return a.map(function(l){var i=l.indexOf("|");return {t:l.slice(0,i),d:l.slice(i+1)};});}
 var CMDS = [
  {id:"c-gen",group:"cmd",flat:true,title:"Общие",items:P([
- "/mm (/menu)|Общее меню сервера","/auction (/auc)|Торги за дома, квартиры и бизнесы","/gps|Навигатор","/pay|Передать деньги","/mask|Надеть маску","/binder (/bind)|Управление биндами","/leavejob|Уйти с работы","/ad|Подать объявление","/healme|Использовать аптечку","/phone|Меню телефона","/anim|Анимации","/animlist|Анимации по категориям (большой выбор)","/clist|Цвет ника","/id|Узнать ID игрока по нику","hi|Приветствие с другим игроком","/me|RP-действие","/do|RP-описание","/todo|RP-действие с репликой","/try|Попытка совершить действие","/s|Крик","/w|Шёпот","/ame|Действие над персонажем","/ab|Назначение в исходном списке не указано","/(un)blind|RP-отыгровка","/pame(off)|Установить или убрать описание персонажа","/mypame|Вывести в чат описание персонажа","/pass|Показать паспорт","/medcard|Показать медкарту","referals|Узнать своих рефералов","/statsradio|Статистика радио","/sellmyskin|Продать свою одежду","/dir|Справочник","/wbook|Трудовая книжка","/lic(ense)|Список лицензий","/fj (/fjb)|Рабочий чат","/vacancy|Трудоустройство во фракции","/myskill|Книжка навыков работ","/inv|Инвентарь","/acc|Аксессуары","/trade ID|Предложить обмен","/sellsim ID, /changesim ID|Предложить продажу или обмен SIM-карты","/music|Музыкальный проигрыватель","/play|Наушники","/leaders|Список лидеров","/zams|Список заместителей","robbing|Меню ограблений","/findhouse|Найти дом по ID (2500 руб.)","/findbiz|Найти бизнес по ID (5000 руб.)"])},
+ "/mm (/menu)|Общее меню сервера","/auction (/auc)|Торги за дома, квартиры и бизнесы","/gps|Навигатор","/pay|Передать деньги","/mask|Надеть маску","/binder (/bind)|Управление биндами","/leavejob|Уйти с работы","/ad|Подать объявление","/healme|Использовать аптечку","/phone|Меню телефона","/anim|Анимации","/animlist|Анимации по категориям (большой выбор)","/clist|Цвет ника","/id|Узнать ID игрока по нику","hi|Приветствие с другим игроком","/me|RP-действие","/do|RP-описание","/todo|RP-действие с репликой","/try|Попытка совершить действие","/s|Крик","/w|Шёпот","/ame|Действие над персонажем","/ab|Назначение в исходном списке не указано","/(un)blind|RP-отыгровка","/pame(off)|Установить или убрать описание персонажа","/mypame|Вывести в чат описание персонажа","/pass|Показать паспорт","/medcard|Показать медкарту","/vb|Показать военный билет","referals|Узнать своих рефералов","/statsradio|Статистика радио","/sellmyskin|Продать свою одежду","/dir|Справочник","/wbook|Трудовая книжка","/lic(ense)|Список лицензий","/fj (/fjb)|Рабочий чат","/vacancy|Трудоустройство во фракции","/myskill|Книжка навыков работ","/inv|Инвентарь","/acc|Аксессуары","/trade ID|Предложить обмен","/sellsim ID, /changesim ID|Предложить продажу или обмен SIM-карты","/music|Музыкальный проигрыватель","/play|Наушники","/leaders|Список лидеров","/zams|Список заместителей","robbing|Меню ограблений","/findhouse|Найти дом по ID (2500 руб.)","/findbiz|Найти бизнес по ID (5000 руб.)"])},
  {id:"c-car",group:"cmd",flat:true,title:"Транспорт",items:P([
  "/cars|Управление личным транспортом","/boot|Инвентарь транспорта","/takenumber|Снять номерной знак с транспорта","/l (/light)|Фары","/pts|Свой техпаспорт","/pts ID|Показать техпаспорт игроку рядом","/sellmycar|Продать транспорт","/findcar|Личный транспорт на карте","/afindcar|Арендованный транспорт на карте","/key|Выдать временный ключ от транспорта","/lock [1/2/3]|Открыть или закрыть автомобиль","/fixcar|Доставить транспорт к себе","/carmenu|Управление транспортом","/sellcar|Продать транспорт","/changecar|Обмен транспортом","/limit|Задать безопасную скорость","/fuel|Заправиться на заправке","/changevehnum, /sellvehnum|Обменять или продать номерной знак","/unrent|Отказаться от аренды транспорта","/ipremium|Установить Premium","/start|Начать или завершить рабочий день на личном транспорте"])},
  {id:"c-home",group:"cmd",flat:true,title:"Дом",items:P([
@@ -321,7 +324,7 @@ var VCH={id:"g-vch",group:"g-vch",title:"01 | Правила нападения 
    Файл data.json лежит рядом с index.html в том же репозитории. Если его нет или он не читается — работают встроенные данные. */
 var DATA_URL="data.json";
 
-var CACHE="sovhelper:data:v8",canSave=true;
+var CACHE="sovhelper:data:v11",canSave=true;
 var GROUPS=[{id:"cmd",title:"Команды"},{id:"rules",title:"Правила"},{id:"g-svod",title:"01 | Единый свод правил гос.структур"},{id:"g-lead",title:"01 | Правила лидеров и заместителей государственных структур"},{id:"g-vch",title:"01 | Правила нападения на воинскую часть"}];
 var AL={"дм":"dm","dm":"дм","мг":"mg","mg":"мг","пг":"pg","pg":"пг","дб":"db","db":"дб","тк":"tk","tk":"тк","ск":"sk","sk":"ск","рк":"rk","rk":"рк","орп":"orp","orp":"орп","зз":"зелен"};
 var DEFAULT=null,DATA=null;
@@ -356,7 +359,7 @@ function loadRemote(){
   }).catch(function(){/* нет сети или файла — остаётся локальная копия */});
 }
 
-var group="cmd",cur=null,query="",edit=false;
+var group="cmd",cur=null,query="",scope="all",edit=false;
 var $=function(i){return document.getElementById(i);};
 var norm=function(s){return String(s||"").toLowerCase().replace(/ё/g,"е");};
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
@@ -429,9 +432,9 @@ function card(sec,it,q,showSec,open){
 }
 function render(){
   var g=$("groups");g.innerHTML="";
-  GROUPS.forEach(function(x){var b=mk("button");b.textContent=x.title;b.setAttribute("aria-selected",String(!query&&x.id===group));b.onclick=function(){group=x.id;cur=null;clearQ();render();window.scrollTo(0,0);};g.appendChild(b);});
+  GROUPS.forEach(function(x){var b=mk("button");b.textContent=x.title;b.setAttribute("aria-selected",String(!query&&x.id===group));b.onclick=function(){group=x.id;cur=null;scope="all";clearQ();render();window.scrollTo(0,0);};g.appendChild(b);});
   var t=$("tabs");t.innerHTML="";var sc=curSec();
-  secs().forEach(function(s){var b=mk("button");b.textContent=s.title;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(!query&&s===sc));b.onclick=function(){cur=s.id;clearQ();render();window.scrollTo(0,0);};t.appendChild(b);});
+  secs().forEach(function(s){var b=mk("button");b.textContent=s.title;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(!query&&s===sc));b.onclick=function(){cur=s.id;scope="all";clearQ();render();window.scrollTo(0,0);};t.appendChild(b);});
   t.style.display=secs().length>1?"":"none";
   $("note").innerHTML=(!query&&group==="rules")?'<div class="note">Краткая выжимка правил проекта (тема «Основные правила проекта», 28.11.2026). В метке указано наказание. Полный текст смотри на форуме.</div>':"";
   var bar=$("bar");bar.innerHTML="";
@@ -441,6 +444,15 @@ function render(){
     bar.appendChild(btn("+ Раздел",addSection));bar.appendChild(btn("Копия данных",backup));bar.appendChild(btn("Сбросить всё",resetAll,"danger"));
     if(!canSave)bar.appendChild(mk("div","note","Браузер не даёт сохранять данные: правки пропадут после закрытия страницы. Сделай «Копию данных»."));
   }
+  var sw=$("scope");
+  if(query){
+    sw.style.display="";sw.innerHTML="";
+    [["all","Везде"],["local","В теме"]].forEach(function(o){
+      var b=mk("button");b.textContent=o[1];b.setAttribute("aria-selected",String(scope===o[0]));
+      b.onclick=function(){scope=o[0];render();};
+      sw.appendChild(b);
+    });
+  }else{sw.style.display="none";sw.innerHTML="";}
   var L=$("list");L.innerHTML="";
   if(!query){
     if(!sc){L.appendChild(mk("div","empty","Разделов нет."));return;}
@@ -449,10 +461,11 @@ function render(){
     return;
   }
   var qs=[query];if(AL[query])qs.push(norm(AL[query]));
-  var res=[];DATA.forEach(function(s){s.items.forEach(function(it){var sc2=score(it,qs);if(sc2)res.push({s:s,it:it,sc:sc2});});});
+  var src=(scope==="local"&&sc)?[sc]:DATA;
+  var res=[];src.forEach(function(s){s.items.forEach(function(it){var sc2=score(it,qs);if(sc2)res.push({s:s,it:it,sc:sc2});});});
   res.sort(function(a,b){return b.sc-a.sc;});
-  res.forEach(function(r){L.appendChild(card(r.s,r.it,query,true,res.length<=3));});
-  if(!res.length)L.appendChild(mk("div","empty","Ничего не найдено. Попробуй другое слово."));
+  res.forEach(function(r){L.appendChild(card(r.s,r.it,query,scope!=="local",res.length<=3));});
+  if(!res.length)L.appendChild(mk("div","empty",scope==="local"?"В этой теме ничего не найдено. Попробуй поиск «Везде».":"Ничего не найдено. Попробуй другое слово."));
 }
 function clearQ(){$("q").value="";query="";$("sb").classList.remove("has");}
 $("q").addEventListener("input",function(){query=norm($("q").value.trim());$("sb").classList.toggle("has",!!$("q").value);render();});
