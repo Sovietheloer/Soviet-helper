@@ -1,619 +1,71 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Хелпер Soviet Mobile ❄</title>
-<meta name="description" content="Справочник сервера Soviet Mobile: список игровых команд (общие, транспорт, дом, бизнес, такси, лидеры, семья, организации) и краткие правила с наказаниями, быстрый поиск, например DM покажет наказание. Удобно открывать на телефоне, похож на вики или шпаргалку игрока.">
-<meta name="author" content="D.Rayan">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хелпер Soviet Mobile</title>
 <style>
-:root{
-  --bg:#0d1524; --surface:#16233a; --line:#2c3d5e; --text:#eef4ff; --muted:#9fb0c9;
-  --red:#2fae63; --red-ink:#ffffff; --brass:#e8c56a;
-  --ice:#dff0ff;
-  --head:"Oswald","Arial Narrow",Impact,sans-serif;
-  --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:dark;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){
-    --bg:#e8f1fa; --surface:#f8fbff; --line:#c5d6e8; --text:#14233a; --muted:#5d7290;
-    --red:#2e8f57; --red-ink:#ffffff; --brass:#8a6410; --ice:#ffffff; color-scheme:light;
+  :root {
+    --bg1: #0a0f1e;
+    --bg2: #101a33;
+    --glow: #22c55e;
+    --text: #e7eef7;
+    --dim: #8fa3bf;
   }
-}
-:root[data-theme="dark"]{
-  --bg:#0d1524; --surface:#16233a; --line:#2c3d5e; --text:#eef4ff; --muted:#9fb0c9;
-  --red:#2fae63; --red-ink:#ffffff; --brass:#e8c56a; --ice:#dff0ff; color-scheme:dark;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(180deg,#13203a,var(--bg));border-bottom:3px solid var(--red);padding:12px 14px 0}
-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;
-  background:radial-gradient(circle at 12px -7px,var(--ice) 11px,transparent 12px) repeat-x;
-  background-size:26px 12px;opacity:.9}
-h1{margin:0 0 10px;font:700 22px/1.1 var(--head);letter-spacing:.02em;text-shadow:0 0 14px rgba(232,197,106,.35)}
-h1 span{color:var(--red)}
-h1 .flak{color:var(--brass);text-shadow:0 0 10px rgba(232,197,106,.8);animation:tw 2.6s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
-.by{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
-.by u{font-weight:700}
-.nb{background:linear-gradient(90deg,rgba(232,197,106,.14),rgba(232,197,106,.04));border:1px solid rgba(232,197,106,.4);border-radius:6px;color:var(--brass);font:500 14px var(--body);text-align:center;padding:7px 10px;margin:10px 0 0}
-.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:0 12px;margin-top:10px}
-.search:focus-within{border-color:var(--brass)}
-.search input{flex:1;min-width:0;height:46px;border:0;background:transparent;color:var(--text);font:inherit;outline:none}
-.search button{border:0;background:transparent;color:var(--muted);font-size:22px;padding:6px;display:none}
-.search.has button{display:block}
-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{flex:none;white-space:nowrap;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:500 15px var(--head);letter-spacing:.03em;padding:8px 14px;border-radius:6px}
-nav button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
-main{padding:12px 14px 20px;max-width:640px;margin:0 auto}
-.note{background:var(--surface);border-left:4px solid var(--brass);padding:10px 12px;margin:0 0 12px;color:var(--muted);font-size:14px;border-radius:0 6px 6px 0}
-.item{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;margin-bottom:8px;overflow:hidden}
-.item button{all:unset;display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
-.item button:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
-.item .t{flex:1;font-weight:600;overflow-wrap:anywhere}
-.item .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 7px;white-space:nowrap}
-.item .chev{color:var(--brass);transition:transform .15s}
-.item.open .chev{transform:rotate(90deg)}
-.item .d{display:none;padding:0 14px 14px;color:var(--text);white-space:pre-line}
-.item.open .d{display:block}
-.item .d b{color:var(--brass)}
-.empty{text-align:center;color:var(--muted);padding:40px 10px}
-mark{background:var(--brass);color:#1c1408;border-radius:2px;padding:0 2px}
-
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.top h1{margin:0;font-size:19px;min-width:0}
-.tb{display:flex;gap:6px;flex:none;align-items:center}
-.b{border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:600 14px var(--body);padding:9px 13px;border-radius:6px}
-.b.pri{background:var(--red);border-color:var(--red);color:var(--red-ink)}
-.b.danger{border-color:#c0392b;color:#e46a5e}
-.b.on{background:var(--brass);border-color:var(--brass);color:#1c1408}
-#ed{display:none}
-.groups{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.groups::-webkit-scrollbar{display:none}
-.groups button{flex:none;white-space:nowrap;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:700 15px var(--head);letter-spacing:.04em;padding:8px;border-radius:6px}
-.groups button[aria-selected="true"]{color:var(--text);border-color:var(--brass);background:var(--surface)}
-.row{background:var(--surface);border:1.5px solid var(--line);border-radius:6px;margin-bottom:8px;padding:11px 14px}
-.row .t{font-weight:700;color:var(--brass);overflow-wrap:anywhere}
-.row .d2{margin-top:2px}
-.rowhdr{margin:18px 0 8px;padding:0 2px 6px;border-bottom:2px solid var(--brass);color:var(--brass);font:700 15px var(--head);letter-spacing:.06em;text-transform:uppercase}
-.t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.item .tag.hit{border-color:var(--brass);color:var(--brass);font-weight:700;font-size:13px}
-.acts{display:flex;gap:8px;padding:0 14px 12px}
-.row .acts{padding:10px 0 0}
-.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.scope{display:flex;gap:6px;margin-bottom:12px}
-.scope button{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:600 13px var(--body);padding:8px;border-radius:6px}
-.scope button[aria-selected="true"]{color:#1c1408;background:var(--brass);border-color:var(--brass)}
-.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.box{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-top:3px solid var(--red);border-radius:10px 10px 0 0;padding:16px}
-.box h2{margin:0 0 10px;font:700 20px var(--head)}
-.box p{margin:0 0 12px;color:var(--muted)}
-.box label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
-.box input,.box textarea,.box select{display:block;width:100%;margin-top:4px;padding:10px;font:16px var(--body);color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:6px}
-.mact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-
-.snow{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
-.snow i{position:absolute;top:-12px;border-radius:50%;background:#ffffff;
-  box-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px rgba(130,170,235,.9);
-  animation-name:sfall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
-@keyframes sfall{from{transform:translate(0,-6vh)}to{transform:translate(var(--sw,0px),112vh)}}
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]) .snow i{background:#cfe4ff;box-shadow:0 0 5px rgba(120,160,220,.9)}
-}
-
-footer{max-width:640px;margin:0 auto;padding:0 14px 8px}
-.fin{text-align:center;color:var(--brass);font-size:14px}
-.fin2{text-align:center;color:var(--muted);font-size:13px;margin-top:3px}
-.fin2 a{color:var(--brass)}
-#vis{margin-top:4px;color:var(--muted)}
-#vis b{color:var(--brass)}
-.drift{position:relative;height:74px;margin:6px -14px -8px;pointer-events:none;overflow:hidden}
-.drift::before,.drift::after{content:"";position:absolute;bottom:-18px;border-radius:50%;background:var(--ice);opacity:.95}
-.drift::before{left:-40px;width:60%;height:56px}
-.drift::after{right:-30px;width:55%;height:64px;bottom:-24px;opacity:.8}
-.drift svg{position:absolute;bottom:26px;z-index:1}
-.drift .t1{left:8%}
-.drift .t2{right:14%;transform:scale(.7)}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: "PT Sans", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(34,197,94,.10), transparent 60%),
+      radial-gradient(900px 500px at 90% 110%, rgba(59,130,246,.12), transparent 60%),
+      linear-gradient(160deg, var(--bg2), var(--bg1) 70%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.5), transparent 55%),
+      radial-gradient(1px 1px at 68% 12%, rgba(255,255,255,.4), transparent 55%),
+      radial-gradient(1.5px 1.5px at 84% 38%, rgba(255,255,255,.45), transparent 55%),
+      radial-gradient(1px 1px at 35% 68%, rgba(255,255,255,.35), transparent 55%),
+      radial-gradient(1.5px 1.5px at 55% 85%, rgba(255,255,255,.4), transparent 55%),
+      radial-gradient(1px 1px at 22% 88%, rgba(255,255,255,.3), transparent 55%),
+      radial-gradient(1px 1px at 92% 75%, rgba(255,255,255,.35), transparent 55%),
+      radial-gradient(1.5px 1.5px at 8% 55%, rgba(255,255,255,.3), transparent 55%);
+  }
+  .hint {
+    position: relative;
+    text-align: center;
+    padding: 0 24px;
+    font-size: clamp(22px, 5.5vw, 40px);
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--text);
+    text-shadow:
+      0 0 14px rgba(34,197,94,.55),
+      0 2px 18px rgba(0,0,0,.6);
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: .92; transform: none; }
+    50%      { opacity: 1;   transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hint { animation: none; }
+  }
 </style>
 </head>
 <body>
-<div class="snow" id="snow" aria-hidden="true"></div>
-<header>
-  <div class="top"><h1>Хелпер <span>Soviet Mobile</span> <span class="flak">❄</span></h1>
-    <div class="tb"><a class="b by" href="https://vk.ru/utkacha" target="_blank" rel="noopener">By <u>D.Rayan</u></a><button id="ed" class="b">Правка</button></div></div>
-  <div class="search" id="sb">
-    <input id="q" type="search" placeholder="Поиск: команда, термин, наказание" autocomplete="off" enterkeyhint="search" aria-label="Поиск">
-    <button id="clr" aria-label="Очистить поиск">×</button>
-  </div>
-  <div class="groups" id="groups"></div>
-  <nav id="tabs" role="tablist"></nav>
-</header>
-<main>
-<div class="nb">🎄 С наступающим Новым годом! Пусть удача будет с тобой в Soviet Mobile ❄</div>
-<div id="note"></div><div id="bar"></div><div class="scope" id="scope" style="display:none"></div><div id="list"></div>
-</main>
-<footer>
-  <div class="fin">❄ Новый год в Soviet Mobile ❄</div>
-  <div class="fin2">Справочник By <a href="https://vk.ru/utkacha" target="_blank" rel="noopener"><u>D.Rayan</u></a>
-    <div id="vis" style="display:none">👥 Посетителей: <b>0</b></div>
-  </div>
-  <div class="drift" aria-hidden="true">
-    <svg class="t1" width="26" height="34" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1 L15.5 10 L13 10 L17.5 17.5 L2.5 17.5 L7 10 L4.5 10 Z" fill="#2f7a4d"/><rect x="8.7" y="17.5" width="2.6" height="4" rx="1" fill="#6b4a2b"/></svg>
-    <svg class="t2" width="26" height="34" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1 L15.5 10 L13 10 L17.5 17.5 L2.5 17.5 L7 10 L4.5 10 Z" fill="#2f7a4d"/><rect x="8.7" y="17.5" width="2.6" height="4" rx="1" fill="#6b4a2b"/></svg>
-  </div>
-</footer>
-<script>
-function P(a){return a.map(function(l){var i=l.indexOf("|");return {t:l.slice(0,i),d:l.slice(i+1)};});}
-var CMDS = [
- {id:"c-gen",group:"cmd",flat:true,title:"Общие",items:P([
- "/mm (/menu)|Общее меню сервера","/auction (/auc)|Торги за дома, квартиры и бизнесы","/gps|Навигатор","/pay|Передать деньги","/mask|Надеть маску","/binder (/bind)|Управление биндами","/leavejob|Уйти с работы","/ad|Подать объявление","/healme|Использовать аптечку","/phone|Меню телефона","/anim|Анимации","/animlist|Анимации по категориям (большой выбор)","/clist|Цвет ника","/id|Узнать ID игрока по нику","hi|Приветствие с другим игроком","/me|RP-действие","/do|RP-описание","/todo|RP-действие с репликой","/try|Попытка совершить действие","/s|Крик","/w|Шёпот","/ame|Действие над персонажем","/ab|Назначение в исходном списке не указано","/(un)blind|RP-отыгровка","/pame(off)|Установить или убрать описание персонажа","/mypame|Вывести в чат описание персонажа","/pass|Показать паспорт","/medcard|Показать медкарту","/vb|Показать военный билет","referals|Узнать своих рефералов","/statsradio|Статистика радио","/sellmyskin|Продать свою одежду","/dir|Справочник","/wbook|Трудовая книжка","/lic(ense)|Список лицензий","/fj (/fjb)|Рабочий чат","/vacancy|Трудоустройство во фракции","/myskill|Книжка навыков работ","/inv|Инвентарь","/acc|Аксессуары","/trade ID|Предложить обмен","/sellsim ID, /changesim ID|Предложить продажу или обмен SIM-карты","/music|Музыкальный проигрыватель","/play|Наушники","/leaders|Список лидеров","/zams|Список заместителей","robbing|Меню ограблений","/findhouse|Найти дом по ID (2500 руб.)","/findbiz|Найти бизнес по ID (5000 руб.)"])},
- {id:"c-car",group:"cmd",flat:true,title:"Транспорт",items:P([
- "/cars|Управление личным транспортом","/boot|Инвентарь транспорта","/takenumber|Снять номерной знак с транспорта","/l (/light)|Фары","/pts|Свой техпаспорт","/pts ID|Показать техпаспорт игроку рядом","/sellmycar|Продать транспорт","/findcar|Личный транспорт на карте","/afindcar|Арендованный транспорт на карте","/key|Выдать временный ключ от транспорта","/lock [1/2/3]|Открыть или закрыть автомобиль","/fixcar|Доставить транспорт к себе","/carmenu|Управление транспортом","/sellcar|Продать транспорт","/changecar|Обмен транспортом","/limit|Задать безопасную скорость","/fuel|Заправиться на заправке","/changevehnum, /sellvehnum|Обменять или продать номерной знак","/unrent|Отказаться от аренды транспорта","/ipremium|Установить Premium","/start|Начать или завершить рабочий день на личном транспорте"])},
- {id:"c-home",group:"cmd",flat:true,title:"Дом",items:P([
- "/auction (/auc)|Аукцион домов и квартир","/house|Меню дома","/invhouse|Инвентарь дома","/ghelp|Как пользоваться гаражом","/aplock|Закрыть квартиру","/apmenu|Меню квартиры"])},
- {id:"c-biz",group:"cmd",flat:true,title:"Бизнес",items:P([
- "/auction (/auc)|Аукцион бизнесов","/bizmenu|Меню бизнеса","/sellmybiz|Продать бизнес"])},
- {id:"c-taxi",group:"cmd",flat:true,title:"Такси и ТК",items:P([
- "/tcinvite|Принять игрока в службу такси или транспортную компанию","/tcuninvite|Уволить игрока из службы такси или ТК","/tcgiverank|Изменить ранг игрока в такси или ТК","/ftc|IC-чат такси или ТК","/ftcb|OOC-чат такси или ТК"])},
- {id:"c-lead",group:"cmd",flat:true,title:"Лидеры",items:P([
- "/rang|Изменить ранг","/invite|Принять игрока во фракцию","/uninvite|Выгнать игрока из фракции","/offuninvite|Выгнать игрока из фракции в оффлайне","/lmenu|Меню лидера","/fraction|Меню управления фракцией","/f(un)warn|Выдать или снять предупреждение игроку","/blacklist|Управление чёрным списком","/fcars|Управление транспортом","/setvacancy|Управление вакансиями","/changeskin|Сменить скин игроку","/fradiomute, /fradiounmute|Управление голосом в рации организации","/storage|Открыть или закрыть склад"])},
- {id:"c-fam",group:"cmd",flat:true,title:"Семья",items:P([
- "/k (/b)|Чат семьи","/family|Меню семьи","/famradiomute, /famradiounmute|Управление голосом в рации семьи","/fblacklist (/fbl)|Чёрный список","/finvite|Принять игрока","/allfinvite|Принять игроков рядом","/funinvite|Выгнать игрока","/frang|Изменить ранг","/ffmute|Выдать бан чата","/ffunmute|Снять бан чата","/ffwarn|Выдать выговор","/ffunwarn|Снять выговор","/ffcars|Управление транспортом","/vpark|Припарковать семейный автомобиль","/fstatus|Информация о территории","/makegun|Собрать оружие из боеприпасов","/bizwar|Начать захват территории","/famonline|Онлайн семей, участвующих в войнах"])},
- {id:"c-org",group:"cmd",flat:true,title:"Организации",items:[{hdr:1,t:"Общее — все фракции"}].concat(P([
- "/r (b), /d(b), /ir(b)|Чаты фракции","/leave|Уволиться из фракции","/members|Состав фракции"
- ])).concat([{hdr:1,t:"МВД (полиция)"}]).concat(P([
- "/r (b), /d(b), /ir(b)|Чаты фракции","/leave|Уволиться из фракции","/members|Состав фракции",
- "/copkey|Выдать или забрать пропуск","/sellgunlic|Продать лицензию на оружие","/udo|Показать удостоверение",
- "/cuff|Надеть наручники на игрока","/uncuff|Снять наручники с игрока","/convoy|Вести игрока за собой",
- "/arrest|Произвести арест игрока","/unkpz|Освободить из-под заключения","/su|Объявить игрока в розыск",
- "/clear|Снять розыск с игрока","/z|Начать погоню за игроком","/cput|Посадить игрока в транспорт",
- "/wanted|Список игроков в розыске","/ticket|Выписать штраф игроку","/find|Найти игрока",
- "/frisk|Обыскать игрока","/take|Изъять что-либо у игрока","/ram|Выбить дверь в дом",
- "/ceject|Вытащить игрока из машины","/dplant|Сорвать куст марихуаны","/addtime|Добавить срок заключения",
- "/break|Установить препятствие/шипы","/dbreak|Убрать препятствие/шипы","/repaircam|Починить камеру видео наблюдения",
- "/unmask|Снять маску с игрока","/panic|Отправить или отменить запрос о подкреплении",
- "/myfstats|Статистика фракции","/fstats ID|Статистика игрока фракции (9)","/fbenefits|Меню льгот",
- "/divisions|Управление подразделениями","/helpcollector|Отметить место нападения на инкассаторов"
- ])).concat([{hdr:1,t:"ФСБ"}]).concat(P([
- "/r (b), /d(b), /ir(b)|Чаты фракции","/leave|Уволиться из фракции","/members|Состав фракции",
- "/givecopkey|Выдать или забрать пропуск","/sellgunlic|Продать лицензию на оружие","/udo|Показать удостоверение",
- "/cuff|Надеть наручники на игрока","/uncuff|Снять наручники с игрока","/convoy|Вести игрока за собой",
- "/arrest|Произвести арест игрока","/unkpz|Освободить из-под заключения","/su|Объявить игрока в розыск",
- "/clear|Снять розыск с игрока","/cput|Посадить игрока в транспорт","/wanted|Список игроков в розыске",
- "/ticket|Выписать штраф игроку","/find|Найти игрока","/frisk|Обыскать игрока","/take|Изъять что-либо у игрока",
- "/ram|Выбить дверь в дом","/ceject|Вытащить игрока из машины","/dplant|Сорвать куст марихуаны",
- "/tipster|Управление жучками","/plantitem|Подкинуть предмет игроку (раз в час)","/spy|Снять маскировку",
- "/cr [текст]|Рация организации под прикрытием","/crr [текст]|OOC-рация организации под прикрытием",
- "/addtime|Добавить срок заключения","/break|Установить или убрать препятствие",
- "/repaircam|Починить камеру видео наблюдения","/panic|Отправить или отменить запрос о подкреплении",
- "/demote|Разжаловать игрока из фракции","/myfstats|Статистика фракции","/fstats ID|Статистика игрока фракции (9)",
- "/fbenefits|Меню льгот","/divisions|Управление подразделениями",
- "/helpcollector|Отметить место нападения на инкассаторов"
- ])).concat([{hdr:1,t:"Правительство"}]).concat(P([
- "/cuff|Надеть наручники на игрока","/uncuff|Снять наручники с игрока","/convoy|Вести игрока за собой",
- "/unarrest|Освободить из заключения (с 3-го ранга или с лицензией)","/givepassport|Выдать паспорт (с 4-го ранга)",
- "/selllawyerlic|Продать лицензию на адвокатские услуги","/demote|Разжаловать игрока из фракции",
- "/myfstats|Статистика фракции","/fstats ID|Статистика игрока фракции (9)","/fbenefits|Меню льгот",
- "/divisions|Управление подразделениями"
- ])).concat([{hdr:1,t:"Больница"}]).concat(P([
- "/heal|Вылечить игрока","/givemedcard|Выдать мед. карту игроку","/medins|Продать мед. страхование игроку",
- "/healaddict|Сделать укол от наркозависимости игроку","/healdisease|Предложить лечение болезней",
- "/changesex|Сменить пол игроку","/reanimate|Реанимировать игрока","/myfstats|Статистика фракции",
- "/fstats ID|Статистика игрока фракции (9)","/fbenefits|Меню льгот","/divisions|Управление подразделениями"
- ])).concat([{hdr:1,t:"Армия"}]).concat(P([
- "/sellarmyskin|Продать военную форму","/udo|Показать удостоверение","/warehouse|Контракты",
- "/myfstats|Статистика фракции","/fstats ID|Статистика игрока фракции (9)","/fbenefits|Меню льгот",
- "/divisions|Управление подразделениями"
- ])).concat([{hdr:1,t:"Радиостанции"}]).concat(P([
- "/udo|Показать удостоверение","/rstats|Статистика игрока во фракции","/givenewskey|Выдать или забрать пропуск",
- "/news|Панель радиостанций","/edit|Редактировать объявления","/statsradio|Статистика радиостанций",
- "/myfstats|Статистика фракции","/fstats ID|Статистика игрока фракции (9)","/fbenefits|Меню льгот",
- "/divisions|Управление подразделениями"
- ])).concat([{hdr:1,t:"ОПГ (банды)"}]).concat(P([
- "/f, /fb|Чаты ОПГ","/gmap|Кол-во территорий","/capture|Начать захват территории (с 6-го ранга)",
- "/gonline|Кол-во состава онлайн всех банд","/geject|Вытащить игрока из машины",
- "/tie|Связать игрока (с 6-го ранга)","/untie|Развязать игрока (с 6-го ранга)","/cput|Посадить игрока в транспорт",
- "/makegun|Собрать оружие из боеприпасов","/rob ID|Ограбление после /tie, без клапа (5 ранг)",
- "/robcollector|Начать ограбление инкассаторов из машины своей ОПГ","/sellgun|Продать оружие",
- "/captstats|Лучшие игроки по итогам захватов","/statswar|Статистика захвата",
- "/myfstats|Статистика фракции","/fstats ID|Статистика игрока фракции (9)"
- ]))}
-];
-
-/* ===== ПРАВИЛА (исходные данные; правки делай через ?edit=1, потом «Копия данных» в data.json на GitHub) ===== */
-var RULES = [
-  { id:"g", title:"Общее", items:[
-    { t:"Суть и действие правил (1.1–1.2)", tag:"база", d:"RP — это поведение так, как поступил бы твой персонаж в жизни, а не заученный текст.\nВход на сервер = согласие с правилами. Незнание не освобождает, но опыт и контекст учитываются." },
-    { t:"Приоритет правил (1.3)", tag:"база", d:"Главнее всего общие положения и логика RP. Специальные правила (фракции, ограбления, похищения, мероприятия) уточняют общие там, где это прямо указано.\nЕсли ситуации в правилах нет, решают здравый смысл и прецедент." },
-    { t:"Контекст и случайные ошибки (1.4)", tag:"база", d:"Лаг, сбой или случайное нажатие без ущерба и с корректным откатом не считаются умышленным нарушением." },
-    { t:"Откат действий (1.5)", tag:"база", d:"Только при опечатках или технических ошибках и с согласия всех участников, через ООС-чат.\n<b>Нельзя</b> откатывать намеренные нарушения (DM, оскорбления, уход от RP)." },
-    { t:"Доказательства (1.6)", tag:"жалобы", d:"Видео или скриншоты с датой, временем и сутью происходящего.\nМонтаж, подделка и обрезка видео для сокрытия своей провокации запрещены." },
-    { t:"Право прецедента (1.8)", tag:"админ", d:"Если действие не описано, но вредит игре, экономике, безопасности или честной игре, админ наказывает по аналогии с ближайшим нарушением. У него должны быть доказательства." },
-    { t:"Провокации и недобросовестные жалобы (1.9)", tag:"Ban 14 / Permban", d:"Нельзя провоцировать игроков, лидеров и сотрудников госструктур (особенно новичков) на ошибки ради жалобы.\nЖалобы с искусственным конфликтом отклоняются, автор может быть наказан. Permban в рецидиве." }
-  ]}
-,
-  { id:"t", title:"Термины", items:[
-    { t:"IC и OOC (2.2–2.4)", tag:"база", d:"<b>IC</b> — игровой мир и персонаж: слова, действия, биография.\n<b>OOC</b> — реальность: Discord, форум, трансляции, админы.\nПерсонаж не знает того, что знаешь ты, пока не узнал это в игре." },
-    { t:"MG, MetaGaming (2.5)", tag:"Mute 30", d:"Использование ООС-информации в игре и в IC-чате." },
-    { t:"PG, PowerGaming (2.6)", tag:"Jail 120 / Warn", d:"Преувеличение возможностей персонажа и отсутствие страха за жизнь.\nПример: драка с кулаками против вооружённого, игнор направленного оружия при ограблении.\nИсключение: силовики при исполнении с экипировкой." },
-    { t:"DM, DeathMatch (2.7)", tag:"Jail 60", d:"Убийство или урон без веской IC-причины.\nИсключения: самооборона, война за бизнес, RP-нападение, похищение, ограбление, облава." },
-    { t:"DB, DriveBy (2.8)", tag:"Jail 60", d:"Убийство или урон транспортом. Пример: наезд, таран без IC-причины." },
-    { t:"TK, TeamKill (2.9)", tag:"Jail 60 / Warn", d:"Убийство или урон своим по фракции или союзникам без причины." },
-    { t:"SK, SpawnKill (2.10)", tag:"Jail 60–120", d:"Убийство на спавне, у выхода из интерьера, на территории базы фракции.\nИсключение: мероприятия по спец. правилам." },
-    { t:"RK, RevengeKill (2.11)", tag:"Jail 60–120", d:"Месть после смерти.\n• Нельзя возвращаться на место гибели 15 минут.\n• Нельзя убивать за прошлое убийство.\n• Нельзя многократно убивать одного игрока без новой причины." },
-    { t:"ОРП, уход от RP (2.12)", tag:"Jail 60 / Warn", d:"Прерывание RP: выход из игры, AFK, уход в интерьер или зелёную зону, вход в системные мероприятия, бегство от погони, ареста, ограбления, допроса; игнор отыгровок.\nИсключение: согласие всех участников." },
-    { t:"ЗЗ, зелёная зона (2.13)", tag:"запрет", d:"Больницы, мэрия, автошкола, вокзалы, банки, авторынки.\nЗапрещены стрельба, драки, похищения, ограбления и любой криминал. Исключение: правила мероприятий." }
-  ]},
-  { id:"c", title:"Чаты", items:[
-    { t:"Общие нормы (3.1)", tag:"Mute 60–180", d:"Нельзя оскорблять, унижать, угрожать, проявлять расизм, сексизм и токсичность.\nКонфликт IC (например, с сотрудником ГИБДД) не должен переходить в личные оскорбления в ООС." },
-    { t:"Флуд, Caps, Translit, Spam (3.2)", tag:"Mute 30", d:"Больше двух одинаковых сообщений подряд, капс без RP-нужды, транслит в IC, бессмысленный спам." },
-    { t:"Голосовой чат (3.3)", tag:"Mute 30–120", d:"Voice — это IC-канал, пока участники не договорились об ООС.\nЗапрещены: крики, шумы, музыка и звуковые панели в общественных местах, порно-звуки, изменение голоса.\nИсключение: гимны и строевые песни по атмосфере." },
-    { t:"Оскорбления в IC (3.4)", tag:"Mute 60", d:"Грубость допустима только в рамках роли и ситуации, без личной травли." },
-    { t:"Родные (3.5)", tag:"Mute 180–500 / Ban 3", d:"Нельзя упоминать и оскорблять родителей и родственников, даже косвенно, в IC и в OOC." },
-    { t:"Политика и рознь (3.6)", tag:"Mute 120", d:"Запрещены экстремизм, нацизм, пропаганда религии, межнациональная и социальная рознь, обсуждение реальных политических конфликтов, подстрекательство к беспорядкам." },
-    { t:"Реклама сторонних ресурсов (3.7)", tag:"Mute 180 / Ban 7 / Permban", d:"Другие проекты, неофициальные Discord, читы, продажа валюты, несогласованные сайты." },
-    { t:"Выдача себя за админа (3.8)", tag:"Mute 120 / Ban 7–15", d:"Нельзя называться админом, намекать на это или вводить игроков в заблуждение." },
-    { t:"Промокоды (3.9)", tag:"Mute 180 / Ban 3", d:"Нельзя рекламировать и упоминать реферальные и партнёрские промокоды в чатах." }
-  ]},
-  { id:"p", title:"Игра", items:[
-    { t:"NonRP поведение (4.1)", tag:"Jail 60–120 / Warn", d:"Стоять на крышах машин и столах в казино, провоцировать МВД/ФСБ ради забавы, срывать собеседования." },
-    { t:"NonRP Drive (4.2)", tag:"Jail 60", d:"Езда как в реальности. Нельзя таранить без причины, мешать RP транспортом, делать DB.\nГосам нельзя стрелять с пассажирского сиденья не по службе (Warn)." },
-    { t:"Помеха игровому процессу (4.3)", tag:"Kick", d:"Нельзя стоять в AFK на проходах, спавне, пикапах и проезжей части во время активного RP." },
-    { t:"Слив игроков и лидеров (4.4)", tag:"Ban 7–30", d:"Запрещены провокации, придирки и подставы ради наказания, выговора или снятия с должности.\nТакже слежка за ошибками, злоупотребление проверками для накопления выговоров, обрезанные видео. Добросовестное обжалование сливом не считается." },
-    { t:"Фиктивные обращения (4.5)", tag:"Warn / Ban 7", d:"Нельзя писать репорты для проверки админов или с заведомо известным ответом. Массовые однотипные обращения тоже запрещены." },
-    { t:"Злоупотребление системами (4.6)", tag:"Jail 60–120 / Warn", d:"Нельзя использовать механики, команды, анимации и ограничения, чтобы мешать другим или обходить RP.\nПримеры: розыск, штрафы, наручники и обыски без IC-причины; блок движения анимациями." },
-    { t:"Вмешательство в чужое RP (4.7)", tag:"Jail 60", d:"Нельзя вмешиваться в задержания, погони, ограбления, похищения, переговоры и собеседования без IC-причины." }
-  ]},
-  { id:"e", title:"Экономика", items:[
-    { t:"Обман игроков (5.1)", tag:"наказание сразу", d:"Нельзя обманывать на валюту, транспорт, бизнесы, имущество: подмена условий, обход системных команд.\nRP-аферы криминальных структур допустимы по правилам фракций и без обмана через окна обмена." },
-    { t:"Махинации с экономикой (5.2)", tag:"наказание сразу", d:"Передача имущества перед баном, валюта через баги, фиктивные сделки и накрутка статистики для цены бизнеса.\nДарение можно, но не для обхода лимитов, скрытой продажи за реал или контроля над бизнесом через другое лицо." },
-    { t:"Продажа за реальные деньги (5.3)", tag:"PermBan", d:"Нельзя продавать, покупать и обменивать валюту, аккаунты, имущество, должности и услуги за реальные деньги вне официального донат-магазина." },
-    { t:"Монополия и сговор цен (5.4)", tag:"Изъятие / Ban 15–30", d:"• Обход лимита бизнесов и домов через твинков, друзей, семью.\n• Массовая скупка домов в одной области ради цен.\n• Бизнес в неактиве: нельзя заходить только оплатить налог.\nПри нарушении: предупреждение и 24 часа на исправление, потом изъятие имущества в пользу государства без компенсации.\nЦифры лимитов и недельного онлайна в правилах не указаны." },
-    { t:"Обход наказаний (5.5)", tag:"Warn / Ban 7–15", d:"Нельзя менять ник, выходить или перезаходить, чтобы уйти от наказания. Плюс наказание за исходное нарушение." }
-  ]},
-  { id:"a", title:"Аккаунт", items:[
-    { t:"Владение аккаунтом (6.1)", tag:"база", d:"Аккаунт принадлежит только создателю. Передавать, продавать, давать доступ нельзя. За все действия отвечает владелец." },
-    { t:"Твинки (6.2)", tag:"условия", d:"Дополнительные аккаунты разрешены, если:\n• нет одновременной игры с разных устройств;\n• их не используют для передачи имущества, обхода наказаний, квестов ради денег или руководящих должностей;\n• они не нарушают пункты 2.5, 5.2, 5.4." },
-    { t:"Читы и софт (6.3)", tag:"запрет", d:"Запрещено использовать и хранить программы, скрипты, модификации клиента, автокликеры и макросы с нечестным преимуществом." },
-    { t:"Багоюз (6.4)", tag:"запрет", d:"Нельзя использовать ошибки мода, карты или движка для преимущества, обхода ограничений или ухода от RP и смерти. О баге нужно сообщить админам." }
-  ]},
-  { id:"m", title:"Админы", items:[
-    { t:"Кто такой админ", tag:"инфо", d:"ООС-представитель проекта: следит за правилами и помогает в рамках полномочий. Он не личный помощник и не выдаёт ресурсы.\nМожет достать транспорт или игрока из воды, если это баг или рассинхрон, а не погоня и не уход от RP." },
-    { t:"Репорт (7.1)", tag:"Mute 60", d:"Только вопросы по моду и жалобы на нарушения в реальном времени. Нельзя: оффтоп, флуд, просьбы выдать валюту, транспорт, телепорт." },
-    { t:"Уважение к админам (7.2)", tag:"Mute 60–120", d:"Нельзя оскорблять админов и разжигать конфликты вокруг их решений в голосовом и ООС-чате." },
-    { t:"Обман админов (7.3)", tag:"Ban 7–14 / Permban", d:"Нельзя вводить в заблуждение и подделывать доказательства.\nПример: спровоцировать самооборону и подать репорт за DM." },
-    { t:"Сокрытие нарушений, слив админов (7.4)", tag:"как 1.9", d:"Кто скрывает тяжкие нарушения (читы, продажа валюты, слив фракции) ради выгоды или дружбы, отвечает наравне с нарушителем.\nМассовые ложные жалобы на админов и подставы тоже запрещены." },
-    { t:"Админы и IC (7.5)", tag:"запрет", d:"Нельзя играть с админами в IC, вступать с ними во фракции и семьи, передавать им имущество, валюту, транспорт, подарки и чаевые.\nИсключение: служебные действия и согласованные мероприятия." },
-    { t:"Обжалование (7.6)", tag:"форум", d:"Если не согласен с решением, подай жалобу в нужный раздел форума с доказательствами. Угрозы, шантаж и спам в личку руководству не рассматриваются." }
-  ]}
-];
-/* ===== Единый свод правил гос.структур (текст от D.Rayan) ===== */
-var SVOD={id:"g-svod",group:"g-svod",title:"01 | Единый свод правил гос.структур",items:[
- {t:"Раздел 1. Общие положения и субординация",tag:"раздел",d:"Пункты 1.1–1.6."},
- {t:"Состав государственных структур (1.1)",tag:"состав",d:"Органы исполнительной власти: Правительство, ГУ МВД, Министерство здравоохранения, ТРК Ритм, Министерство Обороны.\nНадзорные и следственные органы: Прокуратура, ФСБ, Следственный комитет и Нижегородской областной суд."},
- {t:"Обязательность свода и полномочия руководства (1.2)",tag:"обязателен",d:"Настоящий свод правил обязателен для всех сотрудников государственных структур независимо от занимаемой должности и ранга. Незнание правил не освобождает от ответственности.\nГС ГОСС, ЗГС ГОСС (в рамках делегированных полномочий), ГА и ЗГА вправе:\nИзменять и дополнять настоящий регламент.\nДавать обязательные разъяснения спорных положений.\nПроводить проверки государственных организаций.\nНазначать дисциплинарные взыскания.\nОтстранять сотрудников и руководителей от занимаемых должностей."},
- {t:"Рабочее время и AFK (1.3)",tag:"график 10:00–21:00",d:"Единый рабочий график государственных структур: с 10:00 до 21:00 по МСК. Для военнослужащих и правоохранительных органов иная графика.\nНахождение в AFK в рабочей форме допускается исключительно в раздевалке своей организации. Руководству организации (7-10) запрещается.\nЗапрещено находиться в AFK более 5 минут в рабочее время без уважительной причины.\nЗапрещено использовать AFK для уклонения от проверок, служебных обязанностей и RP-ситуаций.\nOOC: AFK более 5 минут вне разрешённого места - основание для ответственности. Намеренное уклонение от RP-ситуации рассматривается как NonRP."},
- {t:"Уважение к гражданам и коллегам (1.4)",tag:"запрет",d:"Запрещены оскорбления, провокации, унизительные анимации и неуважительное отношение к гражданам и коллегам. Допускается умеренная грубая лексика в рамках обоснованных RP-ситуаций, если она не переходит в OOC-оскорбления."},
- {t:"Внешний вид персонажа (1.5)",tag:"запрет",d:"Внешний вид персонажа должен соответствовать его игровому полу. Использование несоответствующих скинов и имён запрещено."},
- {t:"Взятки, коррупция и блат (1.6)",tag:"с разрешения ГС ГОСС",d:"Коррупционная деятельность и получение взяток, блат допускаются исключительно в рамках IC и только с предварительного разрешения ГС ГОСС.\nРазрешение должно быть получено до начала соответствующей RP-ситуации.\nБез разрешения ГС ГОСС любые коррупционные действия, связанные со злоупотреблением государственными полномочиями, запрещены.\nЗапрещено использовать коррупционные механики для получения OOC-преимуществ, передачи реальных денежных средств или обхода серверных правил.\nРазрешение на коррупционную деятельность не освобождает участников от ответственности за нарушения других положений регламента.\nГС ГОСС вправе установить ограничения по участникам, срокам и условиям проведения коррупционной RP-ситуации."},
- {t:"Раздел 2. Кадровая политика и продвижение по службе",tag:"раздел",d:"Пункты 2.1–2.5."},
- {t:"NonRP-никнеймы (2.1)",tag:"запрет",d:"Запрещён приём игроков с NonRP-никнеймами."},
- {t:"Кадровые решения и доказательства (2.2)",tag:"хранение 72 часа",d:"Увольнение, выдача выговоров, понижение в должности и иные кадровые решения должны иметь обоснованную причину и подтверждаться доказательствами. Срок хранения доказательств - не менее 72 часов с момента нарушения или принятия кадрового решения. Но в случае в течении 72 часов искового заявления в суд/обращение в следственный орган - хранение вплоть до их запроса."},
- {t:"Уход по собственному желанию и ЧС фракции (2.3)",tag:"до 15 дней",d:"Сотрудник младшего или старшего состава, покинувший организацию по собственному желанию до истечения 3 календарных дней с момента последнего принятия, может быть внесён руководством в ЧС фракции сроком до 15 дней.\nПримечание: На бывших лидеров и заместителей, покинувших пост досрочно с получением Warn, распространяются правила ответственности руководящего состава. Дополнительное внесение в ЧС допускается за грубые IC-нарушения, злоупотребление полномочиями или порчу имущества организации."},
- {t:"RolePlay-биография для 7+ ранга (2.4)",tag:"обязательно",d:"Для назначения на 7-й ранг и выше обязательным условием является наличие одобренной RolePlay-биографии."},
- {t:"Объективность кадровых решений (2.5)",tag:"запрет",d:"Руководство организации обязано обеспечивать объективность кадровых решений. Запрещается:\nПринимать сотрудников без соблюдения установленных требований.\nПовышать сотрудников без выполнения должностных обязанностей и необходимых критериев.\nВыдавать повышения за личные отношения и внеигровые договорённости.\nИспользовать кадровые полномочия для сведения личных счётов.\nНазначать на руководящие должности лица без согласования, если оно предусмотрено правилами руководящего состава.\nOOC: использование команд /invite, /giverank, /uninvite и других кадровых команд без законного игрового и административного основания запрещено."},
- {t:"Раздел 3. Государственная волна и собеседования",tag:"раздел",d:"Пункты 3.1–3.9."},
- {t:"Продолжительность собеседования (3.1)",tag:"30–60 минут",d:"Продолжительность собеседования составляет от 30 до 60 минут. Для призыва до 120 минут."},
- {t:"Время объявления о наборе (3.2)",tag:"кратно пяти",d:"Объявление о начале собеседования подаётся в минуты, кратные пяти (например, 14:05, 14:20)."},
- {t:"Интервал между собеседованиями (3.3)",tag:"15 минут",d:"Минимальный интервал между собеседованиями одной организации составляет 15 минут."},
- {t:"Присутствие руководства (3.4)",tag:"обязательно",d:"На собеседовании обязан лично присутствовать лидер или его заместитель. Покидать место проведения набора без уважительной причины запрещено."},
- {t:"Право проверки кандидатов (3.5)",tag:"от 4-го ранга",d:"Проверять кандидатов вправе сотрудники от 4-го ранга при соблюдении следующих требований:\nПолноценное проведение RP-проверки.\nИспользование команд /me и /do в необходимых ситуациях.\nСоблюдение субординации.\nОбращение к кандидатам на «Вы».\nПроверка документов и соответствия установленным требованиям."},
- {t:"Кандидат в последние минуты (3.6)",tag:"обязанность",d:"Если кандидат прибыл за 1–2 минуты до окончания собеседования, проверяющий обязан завершить его проверку."},
- {t:"Причина отказа (3.7)",tag:"обязанность",d:"При отказе в принятии во фракцию лидер или заместитель обязан сообщить кандидату конкретную причину отказа."},
- {t:"Места проведения собеседований (3.8)",tag:"места",d:"Армия - здание военного комиссариата.\nПравительство - здание Правительства.\nМВД - здание МВД.\nБольница - здание медицинского учреждения.\nСМИ - здание ТРК «Ритм».\nВ ФСБ, Прокуратуру, Следственный комитет, Суд открытые собеседования не проводятся."},
- {t:"Запреты при собеседованиях (3.9)",tag:"запрет",d:"Запрещается:\nПринимать кандидатов без проверки.\nИгнорировать обязательные RP-отыгровки.\nПринимать игроков исключительно по личной договорённости.\nИспользовать собеседование для выдачи необоснованных преимуществ.\nПроводить набор вне установленного времени без разрешения руководства."},
- {t:"Раздел 4. Процессуальные действия, допросы и вербовка",tag:"раздел",d:"Пункты 4.1–4.14."},
- {t:"Задержание (4.1)",tag:"обязательно",d:"При задержании сотрудник МВД или ФСБ обязан представиться, назвать ведомство и чётко объяснить причину задержания."},
- {t:"Обыск, изъятие, штрафы (4.2)",tag:"IC-основания",d:"Обыск, изъятие имущества и выписывание штрафов осуществляются только при наличии законных IC-оснований и с соблюдением установленного процессуального порядка."},
- {t:"Огонь по невооружённому убегающему (4.3)",tag:"запрет",d:"Применение огнестрельного оружия против невооружённого убегающего подозреваемого запрещено, за исключением случаев непосредственной угрозы жизни и здоровью окружающих либо иных предусмотренных законом оснований."},
- {t:"Места задержаний и мероприятий (4.4)",tag:"запрет",d:"Запрещено проводить задержания и оперативно-розыскные мероприятия:\nНа территории аукциона.\nВ зонах проведения каптов и бизнес-войн.\nИсключение - ситуации, прямо предусмотренные правилами сервера."},
- {t:"Личный автомобиль в рабочей форме (4.5)",tag:"запрет",d:"Использование личного автомобиля в рабочей форме запрещено. Исключение для следственных, надзорных органов."},
- {t:"Основная рация департамента (4.6)",tag:"/d",d:"В основной рации департамента (/d) запрещены оффтоп, выяснение личных отношений и сообщения, не относящиеся к деятельности государственных структур."},
- {t:"NonRP-канал департамента (4.7)",tag:"/dn",d:"Для внеигровых сообщений используется NonRP-канал департамента (/dn). Его использование допускается исключительно для решения служебных OOC-вопросов."},
- {t:"Допрос и обыск (4.8)",tag:"1–3 сотрудника",d:"Перед проведением допроса должен быть проведён предусмотренный процессуальными правилами обыск с видеофиксацией. В допросной комнате могут находиться от 1 до 3 сотрудников."},
- {t:"Установочные данные (4.9)",tag:"фиксация",d:"Установочные данные подозреваемого (имя, фамилия и место жительства) фиксируются в материалах RP-ситуации. Заведомо ложные сведения рассматриваются с учётом обстоятельств и правил сервера."},
- {t:"Допрос с физическим воздействием (4.10)",tag:"допустимый RP",d:"Проведение возможно только в рамках обоснованной RP-ситуации.\nЗапрещены аморальные, сексуализированные действия, принуждение к ЦК и любые действия, выходящие за пределы допустимого RP.\nВсе участники обязаны соблюдать правила сервера и требования администрации."},
- {t:"Вербовка в ФСБ (4.11)",tag:"Армия, МВД",d:"Вербовка проводится исключительно в рабочее время и среди сотрудников: Армии, МВД."},
- {t:"Вербовка старшего состава (4.12)",tag:"7+ запрет",d:"Запрещена вербовка сотрудников старшего состава (7-й ранг и выше) других государственных организаций. Исключение: по согласованию с ГС ГОСС или его заместителем."},
- {t:"Просьбы о вербовке (4.13)",tag:"запрет",d:"Запрещено самостоятельно обращаться к сотрудникам ФСБ с просьбами о вербовке или требовать принятия на службу."},
- {t:"Досье и тайна вербовки (4.14)",tag:"досье",d:"Перед вербовкой сотрудник ФСБ обязан сформировать досье кандидата и внести необходимые сведения в архив. При проведении вербовки запрещается разглашать сведения о личности вербовщика, обстоятельствах и содержании операции, в том числе при отказе кандидата.\nOOC: вербовка должна сопровождаться полноценной RP-отыгровкой. Использование игровых команд изъятия предметов и ограничения доступа допускается только в рамках предусмотренного функционала и правил сервера."},
- {t:"Раздел 5. Проверки и материальное обеспечение",tag:"раздел",d:"Пункты 5.1–5.9."},
- {t:"Кто проводит проверки (5.1)",tag:"проверяющие",d:"Правом проведения ведомственных проверок обладают:\nПравительство.\nФСБ.\nПрокуратура.\nБольница (в пределах медицинской компетенции: медицинские карты и состояние здоровья).\nСледственный комитет (в рамках следственных мероприятий)."},
- {t:"Время проверок (5.2)",tag:"12:00–21:00",d:"Проверки проводятся исключительно в период с 12:00 до 21:00 по МСК."},
- {t:"Частота проверок (5.3)",tag:"1 проверка в сутки",d:"В отношении одной организации допускается не более одной проверки в сутки. Минимальный интервал между проверками, проводимыми одной проверяющей структурой, составляет 1 час 30 минут."},
- {t:"Уведомление о проверке (5.4)",tag:"за 30–60 минут",d:"О предстоящей проверке необходимо уведомить организацию через /d за 30–60 минут до начала. Дополнительное уведомление направляется за 15 минут. Исключение: в секретных, неотложных случаях органы ФСБ, Следственного комитета имеют право и не оповещать заранее."},
- {t:"Минимальные требования для проверки (5.5)",tag:"онлайн и состав",d:"Минимальные требования для проведения проверки:\nНе менее 5 сотрудников проверяемой организации онлайн в области (лидер не учитывается).\nНе менее 2 проверяющих сотрудников.\nРуководитель проверяющей группы - не ниже 8-го ранга.\nДля Следственного комитета и Прокуратуры - 1 и более сотрудников достаточно для проверки, и 8-ранг на них не распространяется."},
- {t:"Перенос проверки (5.6)",tag:"основания",d:"Законными основаниями для переноса проверки являются:\nПроведение официального собеседования.\nУчастие в государственном RP-мероприятии.\nНесоблюдение установленного интервала.\nОтсутствие минимального онлайна.\nБеспричинный отказ, намеренное уклонение или выход лидера из игры для срыва проверки являются основанием для дисциплинарного взыскания."},
- {t:"Склад силовых структур и Правительства (5.7)",tag:"200 000 материалов",d:"Армия обязана поддерживать склад силовых структур и Правительства на уровне не ниже 200 000 материалов. Игнорирование более двух обоснованных запросов в департамент при недостаточном количестве материалов является основанием для привлечения руководства Армии к ответственности."},
- {t:"Запреты по складу (5.8)",tag:"запрет",d:"Категорически запрещается:\nНамеренно опустошать склад организации.\nБрать вооружение, боеприпасы, материалы и медикаменты без служебной необходимости.\nOOC: выдача имущества через /warehouse и другие складские команды должна соответствовать служебной необходимости. Массовое изъятие без оснований рассматривается как злоупотребление игровым функционалом."},
- {t:"Бюджет Правительства (5.9)",tag:"80% бюджета",d:"Правительство обязано еженедельно выделять бюджетные средства на премирование государственных структур и использовать не менее 80% бюджета по целевому назначению. Расходование государственных средств в личных интересах запрещено, за исключением отдельно одобренных коррупционных RP-ситуаций согласно пункту 1.6 настоящего регламента."},
- {t:"Раздел 6. NonRP-нарушения и злоупотребление игровым функционалом",tag:"раздел",d:"Пункты 6.1–6.5."},
- {t:"Соблюдение RP (6.1)",tag:"обязанность",d:"Все сотрудники государственных структур обязаны соблюдать правила RolePlay и использовать игровой функционал исключительно в рамках обоснованных игровых ситуаций."},
- {t:"Категорические запреты (6.2)",tag:"запрет",d:"Категорически запрещается:\nMG - использование внеигровой информации в IC-процессе.\nPG - совершение действий, игнорирующих реальные возможности персонажа и обстоятельства ситуации.\nDM - нанесение урона или убийство без достаточной RP-причины.\nDB - нанесение урона с использованием транспортного средства с нарушением правил сервера.\nRK - возвращение на место собственной смерти с целью продолжения конфликта, если это запрещено правилами сервера.\nSK - нападение на игрока в месте появления.\nNonRP - действия, не соответствующие логике реальной жизни и игрового мира.\nИспользование OOC-информации для получения служебных преимуществ.\nПринуждение к RP-действиям без предусмотренных оснований.\nНамеренное затягивание или срыв RP-ситуаций.\nИспользование багов, ошибок и недоработок игрового функционала.\nПередача аккаунта или использование чужого аккаунта для получения преимуществ.\nИспользование административных и служебных возможностей в личных целях."},
- {t:"Злоупотребление полномочиями (6.3)",tag:"запрет",d:"Злоупотребление должностными полномочиями. Запрещается:\nИспользовать служебный транспорт и вооружение в личных целях.\nИспользовать команды организации без служебной необходимости.\nНамеренно препятствовать работе других государственных структур.\nСкрывать нарушения подчинённых или уничтожать доказательства.\nПередавать служебную информацию посторонним лицам без законных оснований."},
- {t:"Оправдание положением (6.4)",tag:"запрет",d:"Сотрудник не вправе оправдывать нарушение NonRP-правил своим должностным положением, высоким рангом или приказом руководителя."},
- {t:"Ответственность лидера (6.5)",tag:"ответственность",d:"Лидер несёт ответственность за действия подчинённых в пределах своих обязанностей, а также за организацию контроля внутри фракции."},
- {t:"Раздел 7. Ответственность и контроль",tag:"раздел",d:"Пункты 7.1–7.7."},
- {t:"Меры ответственности (7.1)",tag:"меры",d:"За нарушение настоящего регламента применяются следующие меры:\nУстное предупреждение.\nВыговор.\nСтрогий выговор.\nПонижение в должности.\nУвольнение из организации.\nВнесение в чёрный список государственных структур.\nСнятие лидера или заместителя.\nАдминистративное наказание в соответствии с правилами проекта."},
- {t:"Определение меры (7.2)",tag:"критерии",d:"Мера ответственности определяется с учётом тяжести нарушения, обстоятельств, последствий и наличия повторных нарушений."},
- {t:"Повторное нарушение (7.3)",tag:"отягчающее",d:"Повторное совершение аналогичного нарушения рассматривается как отягчающее обстоятельство."},
- {t:"Сокрытие нарушения (7.4)",tag:"само нарушение",d:"Попытка скрыть нарушение, подделать доказательства, оказать давление на проверяющего или договориться об уходе от ответственности рассматривается как самостоятельное нарушение."},
- {t:"Внеплановые проверки (7.5)",tag:"ГС ГОСС",d:"ГС ГОСС вправе инициировать внеплановую проверку любой государственной структуры, затребовать отчётность, доказательства и объяснения от сотрудников и руководства."},
- {t:"Спорные ситуации (7.6)",tag:"ГА",d:"Главная администрация сохраняет право окончательного рассмотрения спорных ситуаций и применения административных санкций в пределах своих полномочий."},
- {t:"Вступление в силу (7.7)",tag:"опубликование",d:"Настоящий свод правил вступает в силу с момента официального опубликования. Все государственные структуры обязаны привести внутренние регламенты в соответствие с его положениями."}
-]};
-/* ===== Правила лидеров и заместителей государственных структур (текст от D.Rayan) ===== */
-var LEAD={id:"g-lead",group:"g-lead",title:"01 | Правила лидеров и заместителей государственных структур",items:[
- {t:"Раздел 1. Правила для лидеров государственных и нелегальных структур",tag:"раздел",d:"Настоящее положение определяет статус, порядок назначения, должностные обязанности, кадровую политику, ограничения и ответственность лиц, занимающих посты лидера и заместителя (9 ранг). Приоритет профильных правил сегментов (ГОСС / Нелегалы) сохраняется.\nКлючевые нормативы лидера:\nМинимальный уровень аккаунта: 8 уровень.\nМинимальный срок лидерства: 21 календарный день (дни одобренного неактива не засчитываются).\nНазначение доверенного лица на 9 ранг: первые 5 календарных дней (продление только с одобрения ГС сегмента).\nОформление приказа после одобрения Анти-Блата: в течение 24 часов.\nПункты 1.1–1.17."},
- {t:"Статус и ответственность лидера (1.1)",tag:"8 уровень",d:"Минимальный уровень игрового аккаунта кандидата на пост лидера фракции (государственной или нелегальной структуры) — 8 уровень. Лидер является высшим должностным лицом фракции и несёт персональную ответственность за функционирование организации, дисциплину состава и соблюдение настоящего положения. Лидер обязан неукоснительно соблюдать правила проекта, требования следящей администрации и ограничения для руководящего состава."},
- {t:"Срок пребывания на посту (1.2)",tag:"21 день",d:"Минимальный срок пребывания на посту лидера — 21 календарный день.\nПримечание: Дни официально одобренной неактивности в общий срок лидерства не засчитываются и сдвигают дату его окончания."},
- {t:"Второй срок лидерства (1.3)",tag:"по решению ГС",d:"После успешного завершения первого срока лидер по решению Главного следящего за соответствующим сегментом (ГС ГОС / ГС ОПГ) вправе претендовать на второй срок лидерства. Решение о продлении принимается с учётом итогов первого срока, активности лидера, состояния фракции и отсутствия грубых нарушений.\nВторой срок не является автоматическим правом.\nМаксимальное количество сроков подряд и условия перехода определяются следящей администрацией сегмента."},
- {t:"Дополнительные требования (1.4)",tag:"требования ГС",d:"Старшая администрация вправе устанавливать дополнительные требования к кандидатам на пост лидера и ограничивать допуск отдельных игроков к руководящим должностям."},
- {t:"Контроль заместителей (1.5)",tag:"персональная ответственность",d:"Лидер обязан контролировать соблюдение правил назначенными им заместителями. Незнание заместителем регламента не освобождает лидера от персональной ответственности за его назначение и действия."},
- {t:"Штатные квоты старшего состава (1.6)",tag:"квоты 7–9 рангов",d:"Лидер вправе назначать сотрудников на должности старшего состава (7–9 ранги) только в пределах штатных квот и после соблюдения процедуры одобрения:\n9 ранг (Заместитель): не более 3 человек, от 6 уровня. Назначение: доверенное лицо (1) + обзвон / система повышений (для нелегалов — по решению ГС).\n8 ранг: до 4 человек, от 5 уровня. Обязательное одобрение Анти-Блата (где предусмотрено сегментом).\n7 ранг: до 5 человек. Обязательное одобрение Анти-Блата (где предусмотрено сегментом)."},
- {t:"Доверенное лицо на 9 ранге (1.7)",tag:"первые 5 дней",d:"Назначение доверенного лица на 9 ранг допускается только в течение первых 5 календарных дней с момента назначения лидера на пост.\nПримечание: Если лидер не воспользовался правом в течение 5 дней, оно утрачивается. Дополнительное время может быть предоставлено только с разрешения ГС сегмента."},
- {t:"Третье место на 9 ранге (1.8)",tag:"по системе повышений",d:"В государственных структурах третье место на 9 ранге сохраняется за сотрудником, достигшим должности по системе повышений. Его назначение на пост заместителя осуществляется только после обязательного обзвона следящей администрацией. В нелегальных структурах порядок заполнения слотов 9 ранга определяет ГС сегмента."},
- {t:"Одобрение Анти-Блата и оформление приказа (1.9)",tag:"Выговор / Warn / Снятие с поста",d:"Назначение на должности 7–9 рангов без предварительного одобрения в теме «Анти-Блат» (или согласования со следящими сегмента) запрещено.\nПосле одобрения заявки лидер обязан в течение 24 часов оформить официальный приказ о назначении:\nдля ГОСС — внести запись в РП-биографию назначенного игрока и продублировать приказ в документообороте организации;\nдля нелегалов — зафиксировать назначение в учёте сегмента."},
- {t:"Достоверность кадровых сведений (1.10)",tag:"персональная ответственность",d:"Лидер несёт личную ответственность за достоверность сведений о назначаемых сотрудниках, проверку их кадровой истории и соответствие установленным критериям."},
- {t:"Ограничения кадровых изменений (1.11)",tag:"Выговор / Warn / Снятие с поста",d:"Расширение штатных лимитов старшего состава допускается только с прямого разрешения ГС сегмента или его заместителя (ЗГС). Запрещено:\nпроводить массовую замену старшего состава, полный расформировочный набор или массовое увольнение без согласования с руководством сегмента;\nнеобоснованно повышать, понижать или увольнять сотрудников с целью изменения штатной структуры в обход лимитов."},
- {t:"Обязательные темы форума (1.12)",tag:"обязательно",d:"В официальном разделе каждой фракции должны присутствовать и поддерживаться:\nFAQ / РП-отыгровки и свод правил — актуальные материалы для сотрудников;\nЖалобы на состав — рассмотрение обращений и жалоб игроков;\nЛичный кабинет лидера / связь с руководством — для ГОСС при отсутствии отдельного раздела канцелярии, для нелегалов при необходимости с дипломатией."},
- {t:"Ответственность за ведение раздела (1.13)",tag:"Выговор / Warn",d:"Лидер несёт персональную ответственность за актуальность, грамотность и достоверность информации в официальном разделе фракции. Запрещено публиковать заведомо недостоверные сведения, копировать устаревшие положения без актуализации и размещать материалы, противоречащие правилам проекта. Удаление официальных тем, приказов и кадровых материалов без объективных оснований запрещено.\nПримечание: При смене руководителя новый лидер обязан обеспечить сохранность, преемственность и своевременное обновление официальной документации организации."},
- {t:"Запреты для лидера (1.14)",tag:"Выговор / Warn / Снятие с поста",d:"Лидеру запрещается:\nзанимать руководящие должности в любых организациях и структурах на сторонних игровых проектах;\nизменять игровой никнейм во время срока без согласования со следящей администрацией;\nпередавать лидерский пост другому игроку без официального одобрения руководства сегмента;\nиспользовать служебные полномочия в личных целях, для обхода правил проекта или предоставления необоснованных привилегий (блат);\nнамеренно скрывать нарушения заместителей и старшего состава, а также препятствовать проверкам следящей администрации.\nПримечание: Лидерский пост передаётся только кандидату, полностью соответствующему требованиям. Высокий ранг или дружеские отношения с действующим лидером не являются достаточным основанием для передачи должности."},
- {t:"Этика и субординация (1.15)",tag:"взыскания",d:"Лидер обязан соблюдать деловую субординацию и нормы этичного поведения. Оскорбления, провокации, конфликты и злоупотребление властью влекут дисциплинарные взыскания."},
- {t:"Виды взысканий (1.16)",tag:"Warn / снятие",d:"К лидеру могут применяться: устное предупреждение, выговор, Warn, снятие с должности.\nОснования для взыскания:\nгрубое или систематическое нарушение настоящего положения и правил проекта;\nнеобоснованные кадровые назначения и обход системы Анти-Блата;\nнамеренное сокрытие нарушений руководящего и старшего состава;\nпредоставление следящей администрации заведомо недостоверной информации;\nутрата контроля над организацией и неисполнение должностных обязанностей."},
- {t:"Порядок определения меры и проверки (1.17)",tag:"контроль",d:"При определении наказания следящая администрация учитывает тяжесть проступка, последствия, наличие действующих взысканий и обстоятельства нарушения. Руководство сегмента вправе проводить внеплановые проверки, запрашивать отчётность и отменять неправомерные кадровые решения лидера. Окончательное решение по спорным вопросам принимает руководство сегмента и вышестоящая администрация."},
- {t:"Раздел 2. Правила для заместителей (9 ранг)",tag:"раздел",d:"Ключевые нормативы заместителя:\nМинимальный уровень аккаунта: 6 уровень (на момент назначения).\nМинимальный срок на посту: 7 календарных дней (при уходе раньше срока без причины — Warn).\nШтатный лимит: максимум 3 заместителя (расширение только с разрешения ГС/ЗГС сегмента).\nВступление в должность: только после одобрения Анти-Блата.\nПункты 2.1–2.13."},
- {t:"Статус заместителя (2.1)",tag:"9 ранг",d:"Должность заместителя (9 ранг) относится к высшему руководящему составу организации и наделяется административно-управленческими полномочиями. Заместитель обязан знать и соблюдать правила проекта, устав/свод правил фракции, требования следящей администрации и настоящее положение."},
- {t:"Требования к кандидату (2.2)",tag:"6 уровень, 7 дней",d:"Минимальный уровень аккаунта для назначения — 6 уровень. Минимальный срок пребывания на должности — 7 календарных дней с момента официального назначения.\nПримечание: Старшая администрация вправе предъявлять дополнительные требования к кандидатам и отказать в назначении без объяснения причин при наличии обоснованных рисков."},
- {t:"Штатный лимит (2.3)",tag:"не более 3",d:"В каждой фракции на 9 ранге одновременно может находиться не более 3 сотрудников, если иное не установлено правилами сегмента."},
- {t:"Способы назначения (2.4)",tag:"три способа",d:"Должность заместителя занимается по одному из оснований:\nДоверенное лицо лидера: назначается лидером только в первые 5 календарных дней его срока (либо в дополнительный срок с одобрения ГС сегмента).\nПо системе повышений (3-е место): для ГОСС закреплено за сотрудником, продвинувшимся по системе повышений. Назначение — только после обязательного обзвона следящей администрацией.\nПо итогам обзвона: кандидат проходит отбор и собеседование со следящей администрацией и лидером организации."},
- {t:"Одобрение Анти-Блата (2.5)",tag:"Warn / Снятие с поста",d:"Запрещено вступать в должность заместителя, получать 9 ранг или использовать полномочия руководителя без предварительного одобрения заявки в теме «Анти-Блат» (или согласования со следящими сегмента)."},
- {t:"Достоверность сведений и момент назначения (2.6)",tag:"обязательно",d:"Кандидат обязан предоставить лидеру и администрации достоверные сведения о своём аккаунте, истории наказаний и опыте в соответствующем сегменте (ГОСС / Нелегалы). После одобрения Анти-Блата заместитель считается официально назначенным с момента издания лидером приказа и внесения записи в учёт (для ГОСС — в РП-биографию)."},
- {t:"Должностные обязанности (2.7)",tag:"обязанности",d:"Заместитель является правой рукой лидера и в период его отсутствия обеспечивает бесперебойную работу фракции, проведение наборов и собеседований, контроль личного состава. В обязанности входят:\nконтроль соблюдения устава/правил, субординации и РП-дисциплины сотрудниками младшего и старшего состава;\nсвоевременная и объективная проверка отчётов, заявок и обращений в рамках компетенции;\nобучение личного состава, проведение тренировок, лекций и совместных мероприятий с другими фракциями;\nподдержание стабильного онлайна и участие в развитии фракции;\nсодействие лидеру в ведении документации и порядка в официальном разделе фракции на форуме."},
- {t:"Дисциплинарные полномочия (2.8)",tag:"7–8 только с лидером",d:"Заместитель вправе применять взыскания (выговоры, увольнения) к сотрудникам младшего и среднего состава только при наличии неопровержимых доказательств нарушения.\nВажно: Заместителю запрещено самостоятельно повышать, назначать или снимать сотрудников старшего состава (7–8 ранги) без согласования с лидером и одобрения в теме «Анти-Блат» (где предусмотрено сегментом)."},
- {t:"Запреты для заместителей (2.9)",tag:"Выговор / Warn / Снятие с поста",d:"Заместителю запрещается:\nзанимать руководящие должности в организациях и структурах на сторонних игровых проектах;\nменять игровой никнейм во время нахождения на должности без согласования со следящей администрацией;\nиспользовать полномочия 9 ранга для личной выгоды, обхода правил проекта или предоставления необоснованных привилегий друзьям и знакомым (блат);\nнамеренно скрывать нарушения сотрудников или других руководителей от лидера и следящей администрации, препятствовать проверкам;\nпроводить массовые увольнения, расформирование отделов или необоснованные кадровые перестановки в отсутствие лидера без согласования с руководством сегмента."},
- {t:"Этика и субординация (2.10)",tag:"9 ранг",d:"Заместитель обязан соблюдать деловую этику и субординацию в общении с игроками, коллегами, лидером и администрацией. Оскорбления, провокации и неадекватное поведение на посту 9 ранга недопустимы."},
- {t:"Меры воздействия и основания для снятия (2.11)",tag:"Warn / снятие",d:"К заместителю применяются: устное предупреждение, выговор, Warn, снятие с должности.\nОснования:\nнарушения правил проекта, правил лидеров и заместителей или устава/свода правил фракции;\nблат, выдача рангов в обход Анти-Блата, фальсификация отчётности;\nобман лидера или следящей администрации;\nнеадекватное поведение, оскорбления или разжигание конфликтов внутри состава;\nутрата доверия лидера (для назначенного по доверенности) или решение следящей администрации."},
- {t:"Ответственность лидера за заместителя (2.12)",tag:"персональная ответственность",d:"Нарушения заместителя могут повлечь дисциплинарную ответственность не только для него, но и для лидера, назначившего его на пост."},
- {t:"Проверка решений заместителя (2.13)",tag:"контроль",d:"Следящая администрация вправе проверять кадровые действия заместителя, запрашивать доказательства выданных наказаний и отменять неправомерные решения. Окончательный вердикт по спорным ситуациям выносит руководство сегмента."}
-]};
-/* ===== Правила нападения на воинскую часть (текст от D.Rayan) ===== */
-var VCH={id:"g-vch",group:"g-vch",title:"01 | Правила нападения на воинскую часть",items:[
- {t:"Нападение на военную часть",tag:"основное",d:"Свод правил для проведения нападения на Военную Часть силами Криминальной Организации. Требования по каждому пункту - ниже, наказания - в конце."},
- {t:"Предупреждение о нападении",tag:"обязательно",d:"Перед нападением на Военную Часть Лидер или Старший Состав Криминальной Организации должен предупредить в /report и в специальную конференцию во ВКонтакте."},
- {t:"Правила проекта",tag:"запрет",d:"Запрещено нарушение правил проекта."},
- {t:"Аптечки и наркотики",tag:"вне перестрелки",d:"Разрешено использование аптечек и наркотиков вне перестрелки (за укрытиями)."},
- {t:"Участники",tag:"только ОПГ",d:"Проведение нападения разрешено только участникам ОПГ."},
- {t:"Оружие и маски",tag:"запрет",d:"Запрещено участвовать в нападении без оружия и масок."},
- {t:"Количество участников",tag:"4–15",d:"Минимальное число членов Криминальной Организации при нападении — 4, максимальное — 15."},
- {t:"Старший состав",tag:"6+ ранг",d:"Обязательно присутствие 6+ ранга из состава Криминальной Организации."},
- {t:"Склад ВЧ",tag:"22:00–07:00",d:"Запрещено красть патроны и материалы со склада ВЧ в промежуток с 22:00 до 07:00."},
- {t:"Метка сбора",tag:"запрет",d:"Запрещено закрывать метку сбора автомобилями с целью сохранения материалов на складе."},
- {t:"Будка КПП",tag:"запрет",d:"Запрещено закрывать будку для открытия КПП машинами с целью препятствовать нападению ОПГ."},
- {t:"Интервал между нападениями",tag:"от 1 часа",d:"Промежуток между нападениями должен быть не менее часа."},
- {t:"Примечание",tag:"важно",d:"Незнание правил не освобождает вас от ответственности!"},
- {t:"Наказания за нарушение пунктов",tag:"наказания",d:"<b>Гражданские</b> — Jail 30 минут (NonRP ВЧ)\n<b>Участники ОПГ</b> — Warn (NonRP ВЧ)"}
-]};
-/* ===== Правила Airdrop контрабанды (текст от D.Rayan) ===== */
-var AIR={id:"g-air",group:"g-air",title:"01 | Правила Airdrop контрабанды",items:[
- {t:"ПРАВИЛА AIRDROP КОНТРАБАНДЫ — SOVIET MOBILE | СЕРВЕР №01",tag:"структура",d:"AirDrop — отдельное ООС/PVP-событие за груз между ОПГ «Южные» и «Арзамасские» и участниками семей.\nСтруктура правил:\nРаздел 1. Статус события, состав и начало (1.1–1.4).\nРаздел 2. Смерть, распределение зоны и участие в бою (2.1–2.3).\nРаздел 3. Ограничения в активной зоне и фиксация (3.1–3.5).\nРаздел 4. Сдача груза и спорный результат (4.1–4.3).\nПункты 1.1–4.3."},
- {t:"Статус события (1.1)",tag:"деморган 60 минут",d:"Статус события: AirDrop является отдельным ООС/PVP-событием. Внутри активной зоны участникам двух ОПГ («Южные» и «Арзамасские»), а так же участникам семей не требуется дополнительная IC-причина для боя друг с другом.\nПримечание: силовые структуры могут предотвращать войны за «Контрабанду», прибегая к насилию участников события. В форме гос.служащего запрещается лутать AirDrop, применять боевую технику.\nНаказание: Деморган 60 минут."},
- {t:"Состав участников (1.2)",tag:"участники",d:"Участвовать могут члены ОПГ/Семей, соблюдающие объявленные условия события."},
- {t:"Начало и границы (1.3)",tag:"деморган 30 минут",d:"Начало, границы и фазы определяются системным объявлением. До активации запрещено преждевременно собирать груз или занимать недоступные позиции внутри зоны.\nНаказание: Деморган 30 минут и возврат груза; при влиянии на результат — пересмотр распределения."},
- {t:"Запрет возвращения после смерти (RK) (1.4)",tag:"rk",d:"На AirDrop возвращение после смерти запрещено. Погибший участник покидает активную зону и не возвращается до окончания события.\nНаказание: Деморган 60 минут; повторно — Warn с отстранением от события."},
- {t:"Передача информации после смерти (2.1)",tag:"mute 30 минут",d:"После смерти запрещено передавать союзникам новую информацию о позициях противника, полученную наблюдением после выбывания.\nНаказание: Mute 30 минут или Деморган 30 минут, если информация была использована для преимущества."},
- {t:"Запрет союзов и сговоров (2.2)",tag:"деморган 90 минут",d:"Запрещены союз между ОПГ, совместное уничтожение третьих лиц ради деления груза, мирное распределение зон и договорная победа.\nНаказание: Участникам — Деморган 90 минут; организаторам — Ban 1 день. Груз подлежит пересмотру."},
- {t:"Посторонние игроки (2.3)",tag:"деморган 60 минут",d:"Посторонние игроки не могут участвовать в бою, собирать груз, разведывать для одной из сторон или блокировать подходы.\nНаказание: Деморган 60 минут."},
- {t:"Границы зоны и интерьеры (3.1)",tag:"деморган 60 минут",d:"Запрещено стрелять из-за границы зоны, прятаться в интерьерах, использовать недоступные позиции или покидать зону для безопасной атаки участников внутри.\nНаказание: Деморган 60 минут."},
- {t:"Транспорт и возрождение (DB / SK) (3.2)",tag:"db / sk",d:"Запрещены DB, блокировка зоны транспортом, SK и намеренное перекрытие мест возрождения.\nНаказание: Деморган 60 минут; при массовом нарушении — Warn и пересмотр результата."},
- {t:"Выход из игры (Combat Log) (3.3)",tag:"combat log",d:"Запрещён Combat Log для сохранения собранного груза или избежания смерти.\nНаказание: Деморган 60 минут; судьба груза определяется администрацией."},
- {t:"Обязательная видеофиксация (3.4)",tag:"обязательно",d:"Каждая ОПГ назначает двух записывающих: старшего и ещё одного участника. Запись начинается до входа в зону и заканчивается после завершения сбора и разгрузки."},
- {t:"Сбив анимаций (3.5)",tag:"деморган 120 минут",d:"Запрещается сбив любых серверных анимаций.\nНаказание: Деморган 120 минут."},
- {t:"Сдача груза в общак (4.1)",tag:"ban 3 дня",d:"Весь полученный груз доставляется на базу и полностью сдаётся в общак. Для штатной разгрузки используется /unload.\nНаказание за присвоение: Ban 3 дня, изъятие груза и чёрный список ОПГ."},
- {t:"Действие общих запретов (4.2)",tag:"исключения dm, pg",d:"Исключения DM, PG относятся только к бою участников внутри активной зоны. Запреты TK, SK, DB, читов, фальсификации доказательств и нападений на мирных игроков продолжают действовать."},
- {t:"Спорный результат (4.3)",tag:"решение администрации",d:"При спорном результате администрация может изъять груз, передать его пострадавшей стороне или назначить переигровку. Автоматическая передача груза без анализа влияния нарушения не производится."}
-]};
-/* ===== ОБЩИЕ ДАННЫЕ =====
-   Файл data.json лежит рядом с index.html в том же репозитории. Если его нет или он не читается — работают встроенные данные. */
-var DATA_URL="data.json";
-
-var CACHE="sovhelper:data:v19",canSave=true;
-var GROUPS=[{id:"cmd",title:"Команды"},{id:"rules",title:"Правила"},{id:"g-svod",title:"01 | Единый свод правил гос.структур"},{id:"g-lead",title:"01 | Правила лидеров и заместителей государственных структур"},{id:"g-vch",title:"01 | Правила нападения на воинскую часть"},{id:"g-air",title:"01 | Правила Airdrop контрабанды"}];
-var AL={"дм":"dm","dm":"дм","мг":"mg","mg":"мг","пг":"pg","pg":"пг","дб":"db","db":"дб","тк":"tk","tk":"тк","ск":"sk","sk":"ск","рк":"rk","rk":"рк","орп":"orp","orp":"орп","зз":"зелен"};
-var DEFAULT=null,DATA=null;
-var EDIT_MODE=/[?&]edit=1/.test(location.search);
-function clone(o){return JSON.parse(JSON.stringify(o));}
-function buildDefault(){var r=RULES.map(function(s){s=clone(s);s.group="rules";return s;});return CMDS.concat(r,[SVOD,LEAD,VCH,AIR]);}
-function ensureOrg(){
-  for(var i=0;i<DATA.length;i++){if(DATA[i].id==="c-org")return;}
-  for(var j=0;j<CMDS.length;j++){if(CMDS[j].id==="c-org"){DATA.push(clone(CMDS[j]));return;}}
-}
-/* Постоянные вкладки «01 | …»: если data.json без них — добавляем обратно */
-function ensureTabs(){
-  var ids=["g-svod","g-lead","g-vch","g-air"],defs=buildDefault();
-  for(var n=0;n<ids.length;n++){
-    var found=false;
-    for(var i=0;i<DATA.length;i++)if(DATA[i].id===ids[n]){found=true;break;}
-    if(!found){var d=null;
-      for(var j=0;j<defs.length;j++)if(defs[j].id===ids[n]){d=defs[j];break;}
-      if(d)DATA.push(clone(d));
-    }
-  }
-}
-try{var raw=localStorage.getItem(CACHE);if(raw){var pp=JSON.parse(raw);if(Array.isArray(pp)&&pp.length)DATA=pp;}}catch(e){}
-if(!DATA)DATA=buildDefault();
-function save(){try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){canSave=false;}}
-function loadRemote(){
-  fetch(DATA_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(j){
-    if(Array.isArray(j)&&j.length&&j.every(function(s){return s.id&&s.title&&Array.isArray(s.items);})){
-      DATA=j;ensureOrg();ensureTabs();try{localStorage.setItem(CACHE,JSON.stringify(DATA));}catch(e){}
-      render();
-    }
-  }).catch(function(){/* нет сети или файла — остаётся локальная копия */});
-}
-
-var group="cmd",cur=null,query="",scope="all",edit=false;
-var $=function(i){return document.getElementById(i);};
-var norm=function(s){return String(s||"").toLowerCase().replace(/ё/g,"е");};
-function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
-function rich(s){return esc(s).replace(/&lt;b&gt;/g,"<b>").replace(/&lt;\/b&gt;/g,"</b>");}
-function hl(s,q){var t=esc(s);if(!q)return t;var i=norm(s).indexOf(q);return i<0?t:esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length));}
-function has(t,q){if(q.length<=3)return new RegExp("(^|[^a-zа-я0-9])"+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(t);return t.indexOf(q)>=0;}
-function mk(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
-function btn(label,fn,cls){var b=mk("button","b "+(cls||""));b.textContent=label;b.onclick=fn;return b;}
-function secs(){return DATA.filter(function(s){return s.group===group;});}
-function curSec(){var l=secs();return l.filter(function(s){return s.id===cur;})[0]||l[0];}
-function score(it,qs){var t=norm(it.t),g=norm(it.tag),k=norm(it.k),d=norm(it.d),best=0;
-  qs.forEach(function(q){var s=0;if(has(t,q))s=4;if(has(k,q))s=Math.max(s,3);if(has(g,q))s=Math.max(s,2);if(has(d,q))s=Math.max(s,1);best=Math.max(best,s);});return best;}
-
-function modal(title,fields,actions,msg){
-  var ov=mk("div","ov"),box=mk("div","box","<h2>"+esc(title)+"</h2>"),inp={};
-  if(msg)box.appendChild(mk("p","",esc(msg)));
-  fields.forEach(function(f){var l=mk("label");l.appendChild(document.createTextNode(f.label));var i;
-    if(f.type==="area"){i=mk("textarea");i.rows=f.rows||5;}
-    else if(f.type==="select"){i=mk("select");f.opts.forEach(function(o){var op=mk("option");op.value=o[0];op.textContent=o[1];i.appendChild(op);});}
-    else{i=mk("input");i.type="text";}
-    i.value=f.val||"";inp[f.k]=i;l.appendChild(i);box.appendChild(l);});
-  var row=mk("div","mact");
-  actions.concat([{label:"Отмена"}]).forEach(function(a){row.appendChild(btn(a.label,function(){var v={};for(var k in inp)v[k]=inp[k].value;if(a.fn&&a.fn(v)===false)return;ov.remove();},a.cls));});
-  box.appendChild(row);ov.appendChild(box);document.body.appendChild(ov);
-  var f1=box.querySelector("input,textarea");if(f1)f1.focus();
-}
-function editItem(sec,it,isNew){
-  var f=[{k:"t",label:sec.flat?"Команда":"Название",val:it.t}];
-  if(!sec.flat)f.push({k:"tag",label:"Метка (например, наказание)",val:it.tag});
-  f.push({k:"d",label:"Описание",type:"area",rows:6,val:it.d});
-  f.push({k:"k",label:"Слова для поиска (через пробел)",val:it.k});
-  modal(isNew?"Новая запись":"Изменить запись",f,[{label:"Сохранить",cls:"pri",fn:function(v){
-    if(!v.t.trim())return false;it.t=v.t.trim();it.d=v.d;if(!sec.flat)it.tag=v.tag.trim();it.k=v.k.trim();
-    if(isNew)sec.items.push(it);save();render();}}]);
-}
-function addSection(){
-  modal("Новый раздел",[{k:"t",label:"Название"},{k:"g",label:"Где показывать",type:"select",val:group,opts:GROUPS.map(function(g){return [g.id,g.title];})},
-    {k:"f",label:"Вид записей",type:"select",val:"",opts:[["","Карточки (название, метка, описание)"],["1","Строки (команда и описание)"]]}],
-    [{label:"Создать",cls:"pri",fn:function(v){if(!v.t.trim())return false;var s={id:"s"+Date.now(),group:v.g,title:v.t.trim(),items:[]};if(v.f)s.flat=true;DATA.push(s);group=v.g;cur=s.id;save();render();}}]);
-}
-function secMenu(sec){
-  modal("Раздел",[{k:"t",label:"Название раздела",val:sec.title}],[
-    {label:"Сохранить",cls:"pri",fn:function(v){if(!v.t.trim())return false;sec.title=v.t.trim();save();render();}},
-    {label:"Удалить раздел",cls:"danger",fn:function(){setTimeout(function(){modal("Удалить раздел «"+sec.title+"»?",[],[{label:"Да, удалить",cls:"danger",fn:function(){DATA.splice(DATA.indexOf(sec),1);cur=null;save();render();}}],"Вместе со всеми записями. Вернуть можно только кнопкой сброса.");},0);}}]);
-}
-function backup(){
-  modal("Копия данных",[{k:"j",label:"Скопируй текст и вставь его в файл data.json на GitHub",type:"area",rows:10,val:JSON.stringify(DATA)}],
-    [{label:"Применить",cls:"pri",fn:function(v){try{var p=JSON.parse(v.j);if(!Array.isArray(p)||!p.every(function(s){return s.id&&s.title&&Array.isArray(s.items);}))throw 0;DATA=p;cur=null;save();render();}catch(e){alert_("Не получилось прочитать данные: текст повреждён.");return false;}}}]);
-}
-function alert_(t){var n=$("note");n.innerHTML='<div class="note">'+esc(t)+"</div>";}
-function resetAll(){modal("Сбросить всё?",[],[{label:"Сбросить",cls:"danger",fn:function(){DATA=buildDefault();try{localStorage.removeItem(CACHE);}catch(e){}cur=null;render();}}],"Все твои правки будут стёрты, вернутся исходные команды и правила.");}
-
-function acts(sec,it){
-  var d=mk("div","acts");d.appendChild(btn("Изменить",function(){editItem(sec,it,false);}));
-  var x=btn("Удалить",function(){
-    if(x.dataset.s){sec.items.splice(sec.items.indexOf(it),1);save();render();return;}
-    x.dataset.s="1";x.textContent="Точно удалить?";x.classList.add("danger");
-    setTimeout(function(){x.dataset.s="";x.textContent="Удалить";x.classList.remove("danger");},3000);});
-  d.appendChild(x);return d;
-}
-function card(sec,it,q,showSec,open){
-  var src=showSec?"<small>"+esc(sec.title)+"</small>":"",el;
-  if(sec.flat){if(it.hdr){el=mk("div","rowhdr",hl(it.t,q));}else{el=mk("div","row",'<div class="t">'+hl(it.t,q)+src+'</div><div class="d2">'+hl(it.d,q)+"</div>");}}
-  else{
-    el=mk("div","item"+(open?" open":""),'<button aria-expanded="'+!!open+'"><span class="t">'+hl(it.t,q)+src+"</span>"+(it.tag?'<span class="tag'+(q?" hit":"")+'">'+hl(it.tag,q)+"</span>":"")+'<span class="chev">›</span></button><div class="d">'+rich(it.d)+"</div>");
-    var b=el.firstChild;b.onclick=function(){var o=el.classList.toggle("open");b.setAttribute("aria-expanded",String(o));};
-  }
-  if(edit)el.appendChild(acts(sec,it));
-  return el;
-}
-function render(){
-  var g=$("groups");g.innerHTML="";
-  GROUPS.forEach(function(x){var b=mk("button");b.textContent=x.title;b.setAttribute("aria-selected",String(!query&&x.id===group));b.onclick=function(){group=x.id;cur=null;clearQ();render();window.scrollTo(0,0);};g.appendChild(b);});
-  var t=$("tabs");t.innerHTML="";var sc=curSec();
-  secs().forEach(function(s){var b=mk("button");b.textContent=s.title;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(!query&&s===sc));b.onclick=function(){cur=s.id;clearQ();render();window.scrollTo(0,0);};t.appendChild(b);});
-  t.style.display=secs().length>1?"":"none";
-  $("note").innerHTML=(!query&&group==="rules")?'<div class="note">Краткая выжимка правил проекта (тема «Основные правила проекта», 28.11.2026). В метке указано наказание. Полный текст смотри на форуме.</div>':"";
-  var bar=$("bar");bar.innerHTML="";
-  if(edit){
-    if(!query&&sc)bar.appendChild(btn("+ Запись",function(){editItem(sc,{t:"",d:"",tag:"",k:""},true);},"pri"));
-    if(!query&&sc)bar.appendChild(btn("Раздел",function(){secMenu(sc);}));
-    bar.appendChild(btn("+ Раздел",addSection));bar.appendChild(btn("Копия данных",backup));bar.appendChild(btn("Сбросить всё",resetAll,"danger"));
-    if(!canSave)bar.appendChild(mk("div","note","Браузер не даёт сохранять данные: правки пропадут после закрытия страницы. Сделай «Копию данных»."));
-  }
-  var sw=$("scope");
-  if(query){
-    sw.style.display="";sw.innerHTML="";
-    [["all","Везде"],["local","В теме"]].forEach(function(o){
-      var b=mk("button");b.textContent=o[1];b.setAttribute("aria-selected",String(scope===o[0]));
-      b.onclick=function(){scope=o[0];render();};
-      sw.appendChild(b);
-    });
-  }else{sw.style.display="none";sw.innerHTML="";}
-  var L=$("list");L.innerHTML="";
-  if(!query){
-    if(!sc){L.appendChild(mk("div","empty","Разделов нет."));return;}
-    sc.items.forEach(function(it){L.appendChild(card(sc,it,"",false,false));});
-    if(!sc.items.length)L.appendChild(mk("div","empty",edit?"Пусто. Нажми «+ Запись».":"В этом разделе пока ничего нет."));
-    return;
-  }
-  var qs=[query];if(AL[query])qs.push(norm(AL[query]));
-  var src=(scope==="local"&&sc)?[sc]:DATA;
-  var res=[];src.forEach(function(s){s.items.forEach(function(it){var sc2=score(it,qs);if(sc2)res.push({s:s,it:it,sc:sc2});});});
-  res.sort(function(a,b){return b.sc-a.sc;});
-  res.forEach(function(r){L.appendChild(card(r.s,r.it,query,scope!=="local",res.length<=3));});
-  if(!res.length)L.appendChild(mk("div","empty",scope==="local"?"В этой теме ничего не найдено. Попробуй поиск «Везде».":"Ничего не найдено. Попробуй другое слово."));
-}
-function clearQ(){$("q").value="";query="";scope="all";$("sb").classList.remove("has");}
-$("q").addEventListener("input",function(){query=norm($("q").value.trim());$("sb").classList.toggle("has",!!$("q").value);render();});
-$("clr").onclick=function(){clearQ();render();$("q").focus();};
-if(EDIT_MODE){$("ed").style.display="";$("ed").onclick=function(){edit=!edit;this.textContent=edit?"Готово":"Правка";this.classList.toggle("on",edit);render();};}
-render();
-loadRemote();
-/* ===== Снегопад: белые снежинки, работают всегда и в любой теме ===== */
-(function(){
-  var s=$("snow");if(!s)return;
-  for(var i=0;i<44;i++){
-    var f=document.createElement("i");
-    var sz=3+Math.random()*7;
-    f.style.left=(Math.random()*100).toFixed(2)+"vw";
-    f.style.width=sz.toFixed(1)+"px";f.style.height=sz.toFixed(1)+"px";
-    f.style.setProperty("--sw",((Math.random()*70-35)|0)+"px");
-    f.style.opacity=(0.35+Math.random()*0.65).toFixed(2);
-    var dur=7+Math.random()*13;
-    f.style.animationDuration=dur.toFixed(1)+"s";
-    f.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
-    s.appendChild(f);
-  }
-})();
-/* ===== Счётчик посетителей (Abacus, без регистрации). Считает открытия страницы у всех гостей ===== */
-(function(){
-  var v=$("vis");if(!v)return;
-  try{
-    fetch("https://abacus.jasoncameron.dev/hit/sovhelper-ny2027/visits",{cache:"no-store"})
-    .then(function(r){return r.json();})
-    .then(function(j){
-      if(j&&j.val!=null){v.querySelector("b").textContent=j.val;v.style.display="";}
-      else{v.style.display="none";}
-    })
-    .catch(function(){v.style.display="none";});
-  }catch(e){v.style.display="none";}
-})();
-</script>
+  <div class="stars"></div>
+  <div class="hint">&#9888;&#65039; Подсказок нет! &#9888;&#65039;</div>
 </body>
 </html>
